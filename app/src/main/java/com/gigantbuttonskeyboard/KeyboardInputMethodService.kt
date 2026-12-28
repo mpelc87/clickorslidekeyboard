@@ -40,6 +40,19 @@ class KeyboardInputMethodService : InputMethodService(),
     private val savedStateRegistryController = SavedStateRegistryController.create(this)
     private val store = ViewModelStore()
 
+    private val inputController = KeyboardInputController(
+        object : InputConnectionAdapter {
+            override fun commitText(text: CharSequence) {
+                currentInputConnection?.commitText(text, 1)
+            }
+
+            override fun getCursorCapsMode(): Int {
+                val inputType = currentInputEditorInfo?.inputType ?: return 0
+                return currentInputConnection?.getCursorCapsMode(inputType) ?: 0
+            }
+        }
+    )
+
     private var uiState by mutableStateOf(KeyboardUiState())
 
     override val lifecycle: Lifecycle
@@ -96,12 +109,7 @@ class KeyboardInputMethodService : InputMethodService(),
         val cursorCaps = editorInfo?.let {
             currentInputConnection?.getCursorCapsMode(it.inputType) ?: 0
         } ?: 0
-        val shouldUppercase = uiState.isCapsLock || cursorCaps != 0
-        return if (shouldUppercase) {
-            KeyboardContent.LETTERS_UPPERCASE
-        } else {
-            KeyboardContent.LETTERS_LOWERCASE
-        }
+        return inputController.resolveLetterContent(uiState, cursorCaps)
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
@@ -130,7 +138,11 @@ class KeyboardInputMethodService : InputMethodService(),
             SpecialKeyCodes.MODE_CHANGE_TO_LETTERS -> {}
             SpecialKeyCodes.ACCENTS -> {}
             SpecialKeyCodes.EMOJI -> {}
-            else -> {}
+            else -> {
+                if (primaryCode > 0) {
+                    uiState = inputController.handleCharacter(uiState, primaryCode)
+                }
+            }
         }
     }
 

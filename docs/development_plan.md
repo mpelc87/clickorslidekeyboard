@@ -38,8 +38,8 @@ Goal: Deliver a fully usable, modern Compose 5-way US English keyboard with core
 ### Milestone 1: Core Typing & Key Handling (`arch.md` §3–4)
 Make the 5-way US keyboard fully functional for everyday typing.
 
-- [ ] **1.1 Character Entry & Auto-Capitalization Sync (`arch.md` §3.1, §4)**
-  - Implement `handleCharacter(primaryCode)` in `KeyboardInputMethodService` to commit characters via `currentInputConnection`.
+- [x] **1.1 Character Entry & Auto-Capitalization Sync (`arch.md` §3.1, §4)**
+  - Implement `handleCharacter(primaryCode)` in `KeyboardInputMethodService` via pure Kotlin `KeyboardInputController` / `InputConnectionAdapter` to commit characters via `currentInputConnection`.
   - Handle space and word separators cleanly (preparing hook points for composing text in Milestone 3).
   - After typing a letter, automatically transition from `LETTERS_UPPERCASE` back to `LETTERS_LOWERCASE` unless `isCapsLock` is active, and re-sync with `getCursorCapsMode` when appropriate.
 - [ ] **1.2 Backspace, Repeat & Fast Backspace (`arch.md` §3.2)**

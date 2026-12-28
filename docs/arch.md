@@ -82,6 +82,9 @@ flowchart TD
   - Exposes `onKey(primaryCode: Int)` as the single dispatcher for all key actions, replacing `SoftOnKeyboardActionListener`.
   - Interacts with Android's `InputConnection` (composing text, committing text, key events, cursor caps mode, extracted text).
   - Coordinates suggestions engine, preferences repository, and language/locale setup (to be added in Sections 6, 7, and 10).
+- **[`KeyboardInputController.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/KeyboardInputController.kt):**
+  - Pure Kotlin key-handling controller decoupled from `InputMethodService` via `InputConnectionAdapter` for fast JVM unit testing.
+  - Currently handles character entry (`handleCharacter`) and post-character capitalization synchronization.
 - **[`MultikeyKeyboard.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/MultiKeyKeyboard.kt):**
   - Stateless composable rendering the rows and columns of `MultiKeyInfo` for a given `(content, directions)` pair and forwarding `onKeyClick` to the service.
 - **[`MultiKeyComponent.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/MultiKeyComponent.kt):**
@@ -109,7 +112,7 @@ flowchart TD
   - [x] ~~**1.8** `onComputeInsets`~~ *(dropped — unnecessary without separate `CandidateView`; `super.onComputeInsets` already aligns content & visible insets for our single `ComposeView`)*
 - [x] ~~**2** Editor-type configuration (`configureForText`)~~ *(reorganized: Enter single-line/multi-line check moved to Section 3.3; password/email/no-suggestions rules moved to Section 7)*
 - [ ] **3** Key handling
-  - [ ] **3.1** Character entry & shift sync (`handleCharacter`)
+  - [x] **3.1** Character entry & shift sync (`handleCharacter` via `KeyboardInputController` / `InputConnectionAdapter`)
   - [ ] **3.2** Backspace + Compose long-press repeat & fast-backspace
   - [ ] **3.3** Enter (`handleEnter` — action vs `\n` from `currentInputEditorInfo`)
   - [ ] **3.4** Shift & Caps Lock (`handleShift` + 800 ms double-tap)

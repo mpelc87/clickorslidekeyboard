@@ -4,7 +4,7 @@
 
 - **[`docs/spec.md`](file:///d:/android/clickorslidekeyboard/docs/spec.md)** holds the product & business specification of the keyboard.
 - **[`docs/arch.md`](file:///d:/android/clickorslidekeyboard/docs/arch.md)** holds the technical architecture, domain model, decisions, and implementation status.
-- **Rule:** Whenever you make an implementation change or agree on a new product/technical decision with the user, you **must update `docs/spec.md` and/or `docs/arch.md` in the same step** so both documents stay accurate and up to date at all times.
+- **Rule:** Whenever you make an implementation change or agree on a new product/technical decision with the user, you **must update `docs/spec.md` and/or `docs/arch.md` in the same step** so both documents stay accurate and up to date at all times. Specifically, after every change that updates the architecture, always update [`docs/arch.md`](file:///d:/android/clickorslidekeyboard/docs/arch.md).
 
 ## Workflow
 
@@ -12,6 +12,10 @@
 - **No silent bad practices:** Whenever a step (especially when porting legacy code) would introduce an anti-pattern, deprecated API, memory leak risk, or bad practice, **stop and inform the user first** and ask whether to proceed with it or use a cleaner alternative.
 - **Clean code & modern APIs only (`minSdk = 29`):** Never wire `KeyboardInputMethodService` to deprecated Android APIs or poorly designed legacy classes (e.g. `AsyncTask`, `android.preference.PreferenceManager`, `SoftKeyboard` static singletons, `SuggestionsController` / `SuggestionsHelper`, `LanguagesHelper`). Rewrite functionality cleanly in Kotlin using modern APIs (Coroutines, Compose, Android API 29+).
 - **No unnecessary / speculative variables (YAGNI & strict encapsulation):** Do not add fields, properties, or placeholder listeners before they are actually used, and always use the narrowest visibility modifier (`private` by default).
+- **Clean architecture & no over-engineering:** Keep the architecture clean, simple, and proportional to the problem — avoid unnecessary abstractions, layers, or premature generalizations.
+- **Prefer core library APIs:** Prefer calling standard/core library and platform APIs over writing custom code that duplicates them.
+- **Post-change quick review:** After each change, run a quick review of the diff and fix any issues with severity **HIGH** and above before reporting back.
+- **Descriptive git commits:** When committing changes, always provide a clear, concise title and a meaningful description body summarizing what changed and why.
 
 ## Building from the command line
 
