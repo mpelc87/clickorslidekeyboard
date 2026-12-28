@@ -55,6 +55,8 @@ flowchart TD
 8. **`minSdk = 29` & Clean Rewrite Over Legacy Wiring:**
    - The app targets `minSdk = 29` (Android 10+).
    - `KeyboardInputMethodService` is not wired to deprecated APIs or poorly designed legacy classes (`AsyncTask`-based `SuggestionsController`/`SuggestionsHelper`, `LanguagesHelper`, `android.preference.PreferenceManager`, etc.). All subsystems (suggestions, language/locale, preferences) are rewritten cleanly in Kotlin with modern APIs and coroutines.
+9. **Explicitly Disable Cleartext Traffic:**
+   - [`AndroidManifest.xml`](file:///d:/android/clickorslidekeyboard/app/src/main/AndroidManifest.xml) sets `android:usesCleartextTraffic="false"` on `<application>` to satisfy static security analysis (SonarCloud) explicitly, matching the Android 9+ runtime default.
 
 ---
 

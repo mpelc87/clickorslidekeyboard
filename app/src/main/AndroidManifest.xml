@@ -11,7 +11,8 @@
         android:allowBackup="false"
         android:icon="@drawable/icon"
         android:label="@string/ime_name"
-        android:roundIcon="@drawable/icon">
+        android:roundIcon="@drawable/icon"
+        android:usesCleartextTraffic="false">
 
         <!--This meta-data tag is required to use Google Play services.-->
         <meta-data
