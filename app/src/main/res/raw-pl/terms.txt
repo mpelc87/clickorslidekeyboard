@@ -1,0 +1,11 @@
+REGULAMIN
+
+POLITYKA PRYWATNOŚCI
+Aplikacja NIE transmituje wpisywanych słów poza urządzenie żadnym medium.
+Aplikacja zapisuje TYLKO słowa dodane WPROST przez użytkownika do słownika. Inne słowa NIE są zapisywane.
+Użytkownik powinien być ostrożny, aby nie zapisywać słów, które mogą być jakimkolwiek jego hasłem ponieważ zapisane słowa są potem widoczne w podpowiedziach.
+
+OGRANICZENIE ODPOWIEDZIALNOŚCI
+Autor tej aplikacji nie jest odpowiedzialny za konsekwencje używania jej przez użytkownika.
+
+

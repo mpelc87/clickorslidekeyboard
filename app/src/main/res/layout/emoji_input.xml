@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/emojiContainerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/candidate_normal"
+        android:gravity="start"
+        android:orientation="vertical" >
+
+        <HorizontalScrollView
+            android:id="@+id/emojiContainerMenuScrollView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" >
+
+            <LinearLayout
+                android:id="@+id/emojiContainerMenuLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal" >
+
+                <TextView
+                    android:id="@+id/emoji1TabTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/main_activity_background"
+                    android:text="😀"
+                    android:textSize="@dimen/emoji_menu_icons_font"
+                    android:background="@drawable/button_background_material"
+                    android:paddingLeft="@dimen/emoji_key_padding"
+                    android:paddingRight="@dimen/emoji_key_padding"/>
+
+                <TextView
+                    android:id="@+id/emoji2TabTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/main_activity_background"
+                    android:text="🐯"
+                    android:textSize="@dimen/emoji_menu_icons_font"
+                    android:background="@drawable/button_background_material"
+                    android:paddingLeft="@dimen/emoji_key_padding"
+                    android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji3TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="🌹"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji4TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="🚗"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji5TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="🌍"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji6TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="🍔"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji7TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="👍"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji8TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="⚽"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji9TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="💻"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji10TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="📕"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji11TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="🔨"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+                <TextView
+                        android:id="@+id/emoji12TabTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/main_activity_background"
+                        android:text="🌦"
+                        android:textSize="@dimen/emoji_menu_icons_font"
+                        android:background="@drawable/button_background_material"
+                        android:paddingLeft="@dimen/emoji_key_padding"
+                        android:paddingRight="@dimen/emoji_key_padding"/>
+
+
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <GridView
+            android:id="@+id/emojiContainerContentGridView"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:numColumns="auto_fit"
+            android:columnWidth="45dp">
+        </GridView>
+
+        
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/emojiMainMenuLayout"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@color/candidate_normal"
+        android:orientation="horizontal"
+        android:weightSum="8">
+
+        <ImageView
+            android:id="@+id/emojiSwitchToKeyboardKeyImageView"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:src="@drawable/sym_keyboard_change_layout"
+            android:background="@drawable/button_background_material"
+            android:layout_marginStart="@dimen/emoji_key_left_margin"
+            android:layout_marginLeft="@dimen/emoji_key_left_margin"
+            android:paddingTop="@dimen/emoji_key_padding"
+            android:paddingBottom="@dimen/emoji_key_padding"/>
+
+        <ImageView
+                android:id="@+id/emojiSettingsKeyImageView"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:src="@drawable/sym_keyboard_settings"
+                android:background="@drawable/button_background_material"
+                android:layout_marginStart="@dimen/emoji_key_left_margin"
+                android:layout_marginLeft="@dimen/emoji_key_left_margin"
+                android:paddingTop="@dimen/emoji_key_padding"
+                android:paddingBottom="@dimen/emoji_key_padding"/>
+
+
+        <ImageView
+                android:id="@+id/emojiSpaceKeyImageView"
+                android:layout_width="0dp"
+                android:layout_weight="4"
+                android:layout_height="wrap_content"
+                android:src="@drawable/sym_keyboard_space"
+                android:background="@drawable/button_background_material"
+                android:layout_marginStart="@dimen/emoji_key_left_margin"
+                android:layout_marginLeft="@dimen/emoji_key_left_margin"
+                android:paddingTop="@dimen/emoji_key_padding"
+                android:paddingBottom="@dimen/emoji_key_padding"/>
+
+        <ImageView
+                android:id="@+id/emojiDeleteKeyImageView"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:src="@drawable/sym_keyboard_delete4"
+                android:background="@drawable/button_background_material"
+                android:layout_marginStart="@dimen/emoji_key_left_margin"
+                android:layout_marginLeft="@dimen/emoji_key_left_margin"
+                android:paddingTop="@dimen/emoji_key_padding"
+                android:paddingBottom="@dimen/emoji_key_padding"/>
+
+        <ImageView
+                android:id="@+id/emojiEnterKeyImageView"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:src="@drawable/sym_keyboard_enter2"
+                android:background="@drawable/button_background_material"
+                android:layout_marginStart="@dimen/emoji_key_left_margin"
+                android:layout_marginLeft="@dimen/emoji_key_left_margin"
+                android:paddingTop="@dimen/emoji_key_padding"
+                android:paddingBottom="@dimen/emoji_key_padding"/>
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/howToUseTitleBar"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:background="@color/main_activity_text_color"
+    android:gravity="right|center"
+    android:paddingLeft="10dp"
+    android:weightSum="10" >
+
+    <ImageView
+        android:id="@+id/configurationIcon"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@drawable/arrow_background"
+        android:src="@drawable/icon" />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="5"
+        android:paddingLeft="5dp"
+        android:text="@string/how_to_use_activity_name"
+        android:textAppearance="?android:attr/textAppearanceMedium"
+        android:textColor="@color/main_activity_background"
+        android:textSize="20sp" />
+
+    <ImageView
+        android:id="@+id/arrowLeftIcon"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:background="@drawable/arrow_background"
+        android:src="@drawable/arrow_left_icon" />
+
+    <ImageView
+        android:id="@+id/arrowRightIcon"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:background="@drawable/arrow_background"
+        android:src="@drawable/arrow_right_icon" />
+
+</LinearLayout>

@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/main_activity_background"
+    android:gravity="top|center"
+    android:orientation="vertical" >
+
+    <ScrollView
+        android:id="@+id/main_activity_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true" >
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" >
+
+            <TableRow
+                android:id="@+id/tableHeadingRow"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:background="@color/button_unpressed_background"
+                android:paddingBottom="2dp"
+                android:paddingTop="2dp"
+                android:paddingLeft="5dp" >
+                
+                <TextView
+                        android:id="@+id/heading1TextView"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="7"
+                        android:text="@string/configuration_activity_heading_1"
+                        android:textColor="@color/main_activity_background"
+                        android:textSize="22sp" />
+
+            </TableRow>
+            
+            <TableRow
+                android:id="@+id/tableRow1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="10dp"
+                android:paddingTop="10dp"
+                android:weightSum="10" 
+                android:background="@drawable/table_row_background">
+
+                <ImageView
+                    android:id="@+id/goToInputPreferencesIcon"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="3"
+                    android:src="@drawable/table_row1_icon" />
+
+                <TextView
+                    android:id="@+id/goToInputPreferencesLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="7"
+                    android:text="@string/go_to_ime_preferences_button_label"
+                    android:textColor="@drawable/table_text_color"
+                    android:textSize="22sp" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRowSeparator1"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:background="@color/main_activity_text_color" >
+
+                <ImageView
+                    android:id="@+id/stroke1ImageView"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:src="@drawable/stroke" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="10dp"
+                android:paddingTop="10dp"
+                android:weightSum="10"
+                android:background="@drawable/table_row_background" >
+
+                <ImageView
+                    android:id="@+id/chooseKeyboardIcon"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="3"
+                    android:src="@drawable/table_row2_icon" />
+
+                <TextView
+                    android:id="@+id/chooseKeyboardLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="7"
+                    android:text="@string/enable_keyboard_label"
+                    android:textColor="@drawable/table_text_color"
+                    android:textSize="22sp" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRowSeparator2"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:background="@color/main_activity_text_color" >
+
+                <ImageView
+                    android:id="@+id/stroke2"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:src="@drawable/stroke" />
+            </TableRow>
+
+             <TableRow
+                android:id="@+id/tableHeading2TableRow"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp" 
+                android:background="@color/button_unpressed_background"
+                android:paddingBottom="2dp"
+                android:paddingTop="2dp"
+                android:paddingLeft="5dp" >
+                
+                <TextView
+                        android:id="@+id/heading2TextView"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="7"
+                        android:text="@string/configuration_activity_heading_2"
+                        android:textColor="@color/main_activity_background"
+                        android:textSize="22sp" />
+
+            </TableRow>
+            
+            <TableRow
+                android:id="@+id/tableRow3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="10dp"
+                android:paddingTop="10dp"
+                android:weightSum="10"
+                android:background="@drawable/table_row_background" >
+
+                <ImageView
+                    android:id="@+id/keyboardSettingsIcon"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="3"
+                    android:src="@drawable/table_row3_icon" />
+
+                <TextView
+                    android:id="@+id/keybordSettingsLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="7"
+                    android:text="@string/keyboard_settings_label"
+                    android:textColor="@drawable/table_text_color"
+                    android:textSize="22sp" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRowSeparator3"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:background="@color/main_activity_text_color" >
+
+                <ImageView
+                    android:id="@+id/stroke3"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:src="@drawable/stroke" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="10dp"
+                android:paddingTop="10dp"
+                android:weightSum="10"
+                android:background="@drawable/table_row_background" >
+
+                <ImageView
+                    android:id="@+id/howToUseIcon"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="3"
+                    android:src="@drawable/table_row4_icon" />
+
+                <TextView
+                    android:id="@+id/howToUseLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="7"
+                    android:text="@string/how_to_use_label"
+                    android:textColor="@drawable/table_text_color"
+                    android:textSize="22sp" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRowSeparator4"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:background="@color/main_activity_text_color"
+                android:visibility="gone"  >
+
+                <ImageView
+                    android:id="@+id/stroke4"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:src="@drawable/stroke" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="10dp"
+                android:paddingTop="10dp"
+                android:weightSum="10"
+                android:background="@drawable/table_row_background"
+                android:visibility="gone" >
+
+                <ImageView
+                    android:id="@+id/trainIcon"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="3"
+                    android:src="@drawable/table_row5_icon" />
+
+                <TextView
+                    android:id="@+id/trainLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="7"
+                    android:text="@string/train_label"
+                    android:textColor="@drawable/table_text_color"
+                    android:textSize="22sp" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRowSeparator5"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:background="@color/main_activity_text_color"
+                android:visibility="gone"  >
+
+                <ImageView
+                    android:id="@+id/stroke5"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:src="@drawable/stroke" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="10dp"
+                android:paddingTop="10dp"
+                android:weightSum="10"
+                android:background="@drawable/table_row_background"
+                android:visibility="gone" >
+
+                <ImageView
+                    android:id="@+id/donateByAdIcon"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="3"
+                    android:src="@drawable/table_row6_icon" />
+
+                <TextView
+                    android:id="@+id/donateByAdLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="7"
+                    android:text="@string/donate_label"
+                    android:textColor="@drawable/table_text_color"
+                    android:textSize="22sp" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRowSeparator6"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:background="@color/main_activity_text_color" >
+
+                <ImageView
+                    android:id="@+id/stroke6"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:src="@drawable/stroke" />
+            </TableRow>
+            
+             <TableRow
+                android:id="@+id/tableRow7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="10dp"
+                android:paddingTop="10dp"
+                android:weightSum="10"
+                android:background="@drawable/table_row_background" >
+
+                <ImageView
+                    android:id="@+id/aboutIcon"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="3"
+                    android:src="@drawable/table_row7_icon" />
+
+                <TextView
+                    android:id="@+id/aboutLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="7"
+                    android:text="@string/about_label"
+                    android:textColor="@drawable/table_text_color"
+                    android:textSize="22sp" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRowSeparator7"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:background="@color/main_activity_text_color" >
+
+                <ImageView
+                    android:id="@+id/stroke7"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:src="@drawable/stroke" />
+            </TableRow>
+        </TableLayout>
+
+    </ScrollView>
+    
+</LinearLayout>

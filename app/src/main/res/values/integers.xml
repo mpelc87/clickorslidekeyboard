@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="app_version_code_require_clean_up_value">6</integer>
+    <integer name="candidate_font_height_percent">100</integer>
+    <integer name="candidates_amount">10</integer>
+    <integer name="app_version_code_keep_layout">15</integer>
+</resources>

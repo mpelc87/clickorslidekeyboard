@@ -1,0 +1,14 @@
+ŹRÓDŁA
+
+Źródła plików źródłowych Java Android:
+W aplikacji zostały wykorzystane pliki źródłowe należące do The Android Open Source Project.
+Licencja: Apache License, Version 2.0, http://www.apache.org/licenses/LICENSE-2.0.
+
+Źródła ikon:
+Ikony znajdujące się na https://material.io/icons/ zostały wykorzystane w tej aplikacji.
+Licencja: Apache License, Version 2.0, http://www.apache.org/licenses/LICENSE-2.0.
+
+Źródła słów do słownika podpowiedzi:
+Słowa z https://github.com/mkpelc/frequencywordslists zostały wykorzystane w tej aplikacji.
+Licencja: CC BY-SA 3.0, http://creativecommons.org/licenses/by-sa/3.0/.
+Powyższe dzieło zostało utworzone z list słów - "Frequency Word Lists" dostępnych na https://invokeit.wordpress.com/frequency-word-lists/, które zostały stworzone przez Hermit Dave na licencji CC BY-SA 3.0.

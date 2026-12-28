@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:ads="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/main_activity_background"
+    android:gravity="top|center"
+    android:orientation="vertical" >
+    
+    <com.google.android.gms.ads.AdView
+            android:id="@+id/adView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_alignParentBottom="true"
+            ads:adSize="SMART_BANNER"
+            ads:adUnitId="@string/release_banner_ad_unit_id">
+     </com.google.android.gms.ads.AdView>
+     
+     <LinearLayout
+            android:id="@+id/configurationTitleBar"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:background="@color/configuration_activity_title_bar_background_color"
+            android:weightSum="10" 
+            android:gravity="left|center"
+            android:paddingLeft="10dp"
+            android:layout_alignParentTop="true">
+            
+          <ImageView
+                android:id="@+id/configurationIcon"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:src="@drawable/icon"
+                android:background="@drawable/arrow_background" />   
+         
+            <TextView
+                android:id="@+id/configurationTitle"
+                android:layout_width="0dp"
+                android:layout_weight="9"
+                android:layout_height="wrap_content"
+                android:paddingLeft="5dp"
+                android:text="@string/ime_name"
+                android:textSize="20sp"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textColor="@color/main_activity_background" />
+
+     </LinearLayout>
+    
+     <FrameLayout
+         android:id="@+id/configurationFragmentContainer"
+         android:layout_width="match_parent"
+         android:layout_height="match_parent" 
+         android:layout_above="@+id/adView"
+         android:layout_below="@+id/configurationTitleBar"/>
+     
+     
+</RelativeLayout>

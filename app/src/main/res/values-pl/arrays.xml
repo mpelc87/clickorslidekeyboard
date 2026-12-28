@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
+    <string-array name="prefer_suggestions_min_depth_list_array">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="prefer_suggestions_min_depth_list_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    
+    <string-array name="prefer_suggestions_languages_list_array">
+        <item>Automatycznie</item>
+        <item>Angielski</item>
+        <item>Polski</item>
+    </string-array>
+    
+    <string-array name="prefer_suggestions_languages_list_values">
+        <item>auto</item>
+        <item>en</item>
+        <item>pl</item>
+    </string-array>
+    
+    <string-array name="prefer_multi_letter_layout_list_array">
+        <item>Przypominający QWERTY</item>
+        <item>Starego typu 3x4</item>
+        <item>Przypominający QWERTY (Nowy)</item>
+    </string-array>
+
+    <string-array name="prefer_multi_letter_layout_list_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    
+    <string-array name="prefer_qwerty_layout_list_array">
+        <item>Mały</item>
+        <item>Duży</item>
+    </string-array>
+
+    <string-array name="prefer_qwerty_layout_list_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+</resources>

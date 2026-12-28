@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2008, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Title for Latin keyboard  -->
+    <string name="ime_name">Klawiatura Drwala</string>
+    <string name="app_current_version_code_key">app_version_code_key</string>
+    <string name="app_version_incompatible_message">Bieżąca wersja aplikacji niekompatybilna z poprzednią - czyszczenie pamięci aplikacji</string>
+    
+    <!-- Configuration activity  -->
+    <string name="configuration_activity_name">Klawiatura Drwala</string>
+    <string name="configuration_activity_heading_1">Wymagane aby używać</string>
+    <string name="go_to_ime_preferences_button_label">Włącz klawiaturę w ustawieniach</string>
+    <string name="enable_keyboard_label">Użyj Klawiaturę Drwala</string>
+    <string name="configuration_activity_heading_2">Dodatkowe opcje</string>
+    <string name="keyboard_settings_label">Ustawienia klawiatury</string>
+    <string name="how_to_use_label">Jak używać</string>
+    <string name="train_label">Trenuj pisanie</string>
+    <string name="donate_label">Wesprzyj oglądając reklamę</string>
+    <string name="about_label">O programie</string>
+    
+    <!-- How to use activity -->
+    <string name="how_to_use_activity_name">Jak używać</string>
+    <string name="how_to_use_step_1_description">Aby <b>napisać literę w środku</b> przycisku np. "<b>W</b>" - kliknij gdziekolwiek w obrębie przycisku.</string>
+    <string name="how_to_use_step_2_description">Aby <b>napisać literę po prawej</b> stronie przycisku np. "<b>E</b>" -  dotknij gdziekolwiek w obrębie przycisku i bez puszczania przesuń palec w prawo.</string>
+    <string name="how_to_use_step_3_description">Aby <b>napisać literę po lewej</b> stronie przycisku np. "<b>Q</b>" - dotknij gdziekolwiek w obrębie przycisku i bez puszczania przesuń palec w lewo.</string>
+    <string name="how_to_use_step_4_description">Aby <b>napisać znak u góry</b> przycisku np. "<b>;</b>" - dotknij gdziekolwiek w obrębie przycisku i bez puszczania przesuń palec w górę.</string>
+    <string name="how_to_use_step_5_description">Aby <b>napisać znak u dołu</b> przycisku np. "<b>*</b>" - dotknij gdziekolwiek w obrębie przycisku i bez puszczania przesuń palec w dół.</string>
+    <string name="how_to_use_step_6_description">Możesz trzymać <b>przycisk wciśnięty i zmieniać kierunek</b>, aby uzyskać którykolwiek znak na przycisku.</string>
+    <string name="how_to_use_step_7_description">Aby <b>usunąć</b> dotknij prawy dolny przycisk, przesuń palec górę i nie puszczaj.</string>
+    <string name="how_to_use_step_8_description">Aby <b>zmienić wygląd klawiatury</b> na tradycyjny, dotknij prawy dolny przycisk i przesuń palec w dół. Możesz przełączyć z powrotem wygląd klikając w przycisk przy lewym dolnym rogu.</string>
+    <string name="how_to_use_step_9_description">Aby <b>otworzyć ustawienia klawiatury</b>, dotknij lewy dolny przycisk i przesuń palec w dół.</string>
+    
+    <!-- About activity -->
+    <string name="about_activity_heading_1">O programie</string>
+    <string name="terms_label">Regulamin</string>
+    <string name="credits_label">Źródła</string>
+    
+    <!-- Labels on soft keys -->
+    <string name="settings_name">Ustawienia klawiatury</string>
+    <string name="select_language">Wybierz język</string>
+    <string name="language_selection_title">Wybierz język</string>
+    
+    <string name="keyboard_current_language">prefer_keyboard_current_language</string>
+    <string name="default_keyboard_language">pl</string>
+    
+    <string name="prefer_global_category_title">Ustawienia globalne</string>
+    
+    <string name="prefer_keyboard_pro_version_switch">prefer_keyboard_pro_version_switch</string>
+    <string name="prefer_keyboard_pro_version_switch_title">Wersja pro</string>
+    <string name="prefer_keyboard_pro_version_switch_desc">Włącz wersje pro, aby aktywować wszystkie funkcje</string>
+    
+    <string name="prefer_information_pro_title">Informacja</string>
+    <string name="prefer_information_pro_desc">Wersja Pro zostanie włączona. Pod klawiaturą będzie wyświetlał się pasek z reklamą, ale TYLKO z aktywnym połączeniem WIFI.</string>
+    
+    <string name="prefer_keyboard_user_language">prefer_keyboard_user_language</string>
+    <string name="prefer_keyboard_user_language_title">Język klawiatury</string>
+    <string name="prefer_keyboard_user_language_desc">Ustawia język klawiatury. Domyślnie język jest taki sam jak język ustawiony w systemie.</string>
+    
+    
+    <!-- Keys for preferences -->
+    <string name="prefer_suggestions_category_title">Ustawienia podpowiedzi</string>
+    
+    <string name="prefer_suggestions_functionality">prefer_suggestions_functionality</string>
+    <string name="prefer_suggestions_functionality_title">Podpowiedzi</string>
+    <string name="prefer_suggestions_functionality_desc">Włącz/Wyłącz funkcjonalność podpowiedzi. Wyłączenie zmniejszy zużycie pamięci RAM.</string>
+    
+    <string name="prefer_suggestions_accents">prefer_suggestions_accents</string>
+    <string name="prefer_suggestions_accents_title">Polskie znaki</string>
+    <string name="prefer_suggestions_accents_desc">Pokazuj polskie znaki w podpowiedziach</string>
+    
+    <string name="prefer_suggestions_min_depth">prefer_suggestions_min_depth</string>
+    <string name="prefer_suggestions_min_depth_title">Ustaw głębokość podpowiedzi</string>
+    <string name="prefer_suggestions_min_depth_desc">Ustawia ile liter powinno być do końca słowa, żeby zrobić z niego podpowiedź.</string>
+  
+    
+    <string name="prefer_global_advanced_screen">prefer_global_advanced_screen</string>
+    <string name="prefer_suggestions_advanced_screen">prefer_suggestions_advanced_screen</string>
+    <string name="prefer_suggestions_advanced_screen_desc">Więcej ustawień</string>
+    
+    <string name="prefer_suggestions_word_amount_percents">prefer_amount_of_words_in_percents</string>
+    <string name="prefer_suggestions_word_amount_percents_title">Ilość słów w procentach</string>
+    <string name="prefer_suggestions_word_amount_percents_desc">Ustawia ilość słów dostępnych ze słownika jako podpowiedzi w procentach.</string>
+    
+    <string name="prefer_suggestions_candidates_amount">prefer_amount_of_candidates</string>
+    <string name="prefer_suggestions_candidates_amount_title">Ilość podpowiedzi</string>
+    <string name="prefer_suggestions_candidates_amount_desc">Określa ilość słów wyświetlanych w pasku podpowiedzi.</string>
+    
+    <string name="prefer_suggestions_candidates_dimens_total_height">prefer_suggestions_candidates_dimens_total_height</string>
+    <string name="prefer_suggestions_candidates_dimens_total_height_title">Wysokość paska podpowiedzi</string>
+    <string name="prefer_suggestions_candidates_dimens_total_height_desc">Ustawia wysokość paska podpowiedzi.</string>
+    
+    <string name="prefer_suggestions_candidates_dimens_font_size">prefer_suggestions_candidates_dimens_font_size</string>
+    <string name="prefer_suggestions_candidates_dimens_font_size_title">Rozmiar czcionki podpowiedzi</string>
+    <string name="prefer_suggestions_candidates_dimens_font_size_desc">Ustawia rozmiar czcionki podpowiedzi w procentach.</string>
+        
+    <string name="prefer_multikey_sensitivy">prefer_multikey_sensitivy</string>
+    <string name="prefer_multikey_sensitivy_title">Czułkość klawiszy \"sliding\"</string>
+    <string name="prefer_multikey_sensitivy_desc">Ustawia czułość przesuwania dla klawiszy typu \"sliding\".</string>
+    <string name="prefer_multikey_sensitivy_seek_bar_desc">Ustaw czułość klawiszy typu \"sliding\". Im większa czułość tym mniejsza jest odległość, o którą trzeba przesunąć palec, aby zmienić wybraną literę na klawiszu.</string>
+        
+    <string name="prefer_show_popup">prefer_show_popup</string>
+    <string name="prefer_show_popup_title">Pokaż wciśniętą literę</string>
+    <string name="prefer_show_popup_desc">Wł/Wył wyskakującą ikonę wciśniętej litery.</string>
+    
+    <string name="prefer_keep_accents">prefer_keep_accents</string>
+    <string name="prefer_keep_accents_title">Stały tryb polskich liter (ąę)</string>
+    <string name="prefer_keep_accents_desc">Włączone powoduje, że po wciśnięciu trypu pisania polskich znaków (ąę) zostanie on zachowany.</string>
+    
+    <string name="prefer_keys_screen_portrait_category_title">Ustawienia dla orientacji pionowej</string>
+    <string name="prefer_keys_screen_landscape_category_title">Ustawienia dla orientacji poziomej</string>
+    
+    <string name="prefer_portrait_multikey_height">prefer_portrait_multikey_height</string>
+    <string name="prefer_portrait_multikey_width">prefer_portrait_multikey_width</string>
+    <string name="prefer_landscape_multikey_height">prefer_landscape_multikey_height</string>
+    <string name="prefer_multikey_height_title">Wysokość klawiszy \"sliding\"</string>
+    <string name="prefer_multikey_width_title">Szerokość klawiszy \"sliding\"</string>
+    <string name="prefer_multikey_height_desc">Ustaw wysokość klawiszy dla trybu \"sliding\".</string>
+    <string name="prefer_multikey_width_desc">Ustaw szerokość klawiszy dla trybu \"sliding\".</string>
+
+    <string name="prefer_portrait_key_height">prefer_portrait_key_height</string>
+    <string name="prefer_portrait_key_width">prefer_portrait_key_width</string>
+    <string name="prefer_landscape_key_height">prefer_landscape_key_height</string>
+    <string name="prefer_key_height_title">Wysokość klawiszy tradycyjnych</string>
+    <string name="prefer_key_height_desc">Ustaw wysokość klawiszy dla trybu tradycyjnego.</string>
+    
+    <string name="prefer_portrait_botton_padding_height">prefer_portrait_botton_padding_height</string>
+    <string name="prefer_landscape_botton_padding_height">prefer_landscape_botton_padding_height</string>
+    <string name="prefer_botton_padding_height_title">Odstęp pod klawiaturą</string>
+    <string name="prefer_botton_padding_height_desc">Ustaw wysokość odstępu pod klawiaturą.</string>
+    
+    <string name="prefer_reset_category_title">Resetowanie ustawień</string>
+    <string name="prefer_reset_screen">prefer_reset_screen</string>
+    <string name="prefer_reset_screen_title">Resetowanie klawiatury</string>
+    <string name="prefer_reset_screen_desc">Sekcja dotycząca resetowania różnych ustawień klawiatury</string>
+    <string name="prefer_suggestions_reset_category_title">Resetowanie podpowiedzi</string>
+    
+    <string name="prefer_reset_global">prefer_reset_global</string>
+    <string name="prefer_reset_global_title">Resetowanie do ustawień fabrycznych</string>
+    <string name="prefer_reset_global_desc">Resetowanie całej aplikacji klawiatury do ustawień fabrycznych.</string>
+    <string name="global_last_reset_time">global_last_reset_time</string>
+    
+    <string name="prefer_reset_current_suggestions">"reset_current_suggestions"</string>
+    <string name="prefer_reset_current_suggestions_title">"Resetuj bieżące podpowiedzi"</string>
+    <string name="prefer_reset_current_suggestions_desc">"Resetuje słownik podpowiedzi do wartości fabrycznej dla bieżącego języka. Usuwa wszystkie dodane słowa i przywraca wszystkie słowa usunięte."</string> 
+    <string name="current_suggestions_last_reset_time">current_suggestions_last_reset_time</string>
+    
+    <string name="prefer_reset_all_suggestions">"reset_all_suggestions"</string>
+    <string name="prefer_reset_all_suggestions_title">"Resetuj wszystkie podpowiedzi"</string>
+    <string name="prefer_reset_all_suggestions_desc">"Resetuje słownik podpowiedzi do wartości fabrycznej dla wszystkich języków. Usuwa wszystkie dodane słowa i przywraca wszystkie słowa usunięte."</string>
+    <string name="all_suggestions_last_reset_time">all_suggestions_last_reset_time</string>
+   
+    <string name="prefer_about_category_title">O programie</string>    
+    <string name="prefer_licence_information_title">Regulamin/Źródła</string>
+    <string name="prefer_terms">prefer_terms</string>
+    <string name="prefer_terms_title">Regulamin</string>
+    <string name="prefer_credits">prefer_credits</string>
+    <string name="prefer_credits_title">Źródła</string>
+    
+    <string name="prefer_multi_letter_layout">prefer_multi_letter_mode</string>
+    <string name="prefer_multi_letter_layout_title">Układ klawiatury \"sliding\"</string>
+    <string name="prefer_multi_letter_layout_desc">Ustaw układ klawiatury \"sliding\" na przypominąjcy QWERTY lub starego typu 3x4</string>
+    
+    <string name="prefer_qwerty_layout">prefer_qwerty_mode</string>
+    <string name="prefer_qwerty_layout_title">Ukad klawiatury QWERTY</string>
+    <string name="prefer_qwerty_layout_desc">Ustaw układ klawiatury Qwerty na duży lub mały</string>
+    
+    <string name="prefer_licence_acceptance">licence_acceptance</string>
+    <string name="licence_acceptance_checkbox_text">Akceptuję</string>
+    <string name="licence_acceptance_accept_text">Akceptuję</string>
+    <string name="licence_acceptance_decline_text">Odrzucam</string>
+    
+    <string name="tutorial_dialog">tutorial_dialog</string>
+    <string name="tutorial_dialog_title">Jak używać</string>   
+    <string name="tutorial_dialog_tap_desc">Dotknij gdziekolwiek, aby dostać znak środkowy.</string>
+    <string name="tutorial_dialog_slide_desc">Dotknij gdziekolwiek i przesuń w odpowiednim kierunku, aby dostać znaki boczne.</string>
+    <string name="tutorial_dialog_change_mode_desc">Aby zmienić wygląd klawiatury użyj przycisku znajdującego się w prawym dolnym rogu.</string> 
+    
+    <string name="add_new_word_message">Kliknij aby dodac słowo</string>
+    <string name="preparing_suggestions_message">Przygotowywanie podpowiedzi…</string>
+   
+    <string name="default_dialog_message">Czy napewno chcesz kontynuować?</string>
+    <string name="default_dialog_positive">Tak</string>
+    <string name="default_dialog_negative">Nie</string>
+    <string name="default_dialog_ok">OK</string>
+    
+    <string name="add_suggestion_dialog_message">Czy chcesz dodać \'%s\' do słownika podpowiedzi?</string>
+    <string name="remove_suggestion_dialog_message">Czy chcesz usunąc \'%s\' ze słownika podpowiedzi?</string>
+    <string name="suggestion_added_message">Nowe słowo zostało dodane do słownika podpowiedzi</string>
+    <string name="suggestion_already_in_dictionary_message">Słowo istnieje już w słowniku podpowiedzi</string>
+    <string name="suggestion_removed_message">Słowo zostało usunięte ze słownika podpowiedzi</string>
+    <string name="suggestion_not_exist_in_dictionary">Słowo nie istnieje w słowniku lub istnieje z polskimi znakami dikrytycznymi. Aby je usunąć włącz tryb polskich znaków w podpowiedziach.</string>
+    
+    <!-- Keys for quick menu -->
+    <string name="quick_menu_change_layout_text_view_desc">Przełącz wyglad </string>
+    <string name="quick_menu_settings_text_view_desc">Ustawienia klawiatury</string>    
+
+    <string name="seek_bar_dialog_button_title">Ustaw domyślnie</string>
+    
+    <string name="suggestions_reloading_toast_message">Wykryto niespójność w słowniku. Nastąpi jego częściowa regeneracja, możliwe straty niektórych dodanych słów.</string>
+    
+</resources>

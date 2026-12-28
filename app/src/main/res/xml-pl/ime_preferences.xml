@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2011 Google Inc.
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+      android:key="first_preferencescreen"
+      android:title="@string/settings_name"
+      android:layout_height="wrap_content"
+      android:layout_width="wrap_content">
+        <PreferenceCategory android:title="@string/prefer_global_category_title">
+             <ListPreference
+               android:key="prefer_keyboard_user_language"
+               android:title="@string/prefer_keyboard_user_language_title"
+               android:summary="@string/prefer_keyboard_user_language_desc"
+               android:entries="@array/prefer_suggestions_languages_list_array"
+               android:entryValues="@array/prefer_suggestions_languages_list_values"
+             />
+             <ListPreference
+                   android:key="@string/prefer_multi_letter_layout"
+                   android:title="@string/prefer_multi_letter_layout_title"
+                   android:summary="@string/prefer_multi_letter_layout_desc"
+                   android:defaultValue="1"
+                   android:entries="@array/prefer_multi_letter_layout_list_array"
+                   android:entryValues="@array/prefer_multi_letter_layout_list_values"
+               />
+             <CheckBoxPreference
+                    android:key="@string/prefer_show_popup"
+                    android:title="@string/prefer_show_popup_title"
+                    android:summary="@string/prefer_show_popup_desc"
+                    android:defaultValue="true" />
+             <CheckBoxPreference
+                    android:key="@string/prefer_keep_accents"
+                    android:title="@string/prefer_keep_accents_title"
+                    android:summary="@string/prefer_keep_accents_desc"
+                    android:defaultValue="true" />
+             <PreferenceScreen 
+                   android:key="@string/prefer_global_advanced_screen"
+                   android:title="@string/prefer_suggestions_advanced_screen_desc"> 
+                   <PreferenceCategory android:title="@string/prefer_global_category_title">
+                       <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                           android:key="@string/prefer_multikey_sensitivy"
+                           android:title="@string/prefer_multikey_sensitivy_title"
+                           android:summary="@string/prefer_multikey_sensitivy_desc"
+                           android:positiveButtonText="OK"
+                           android:negativeButtonText="Cancel"
+                           android:dialogLayout="@layout/preference_seekbar_dialog"
+                        />
+                   </PreferenceCategory>
+                   <PreferenceCategory android:title="@string/prefer_keys_screen_portrait_category_title">
+                       <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                           android:key="@string/prefer_portrait_multikey_height"
+                           android:title="@string/prefer_multikey_height_title"
+                           android:summary="@string/prefer_multikey_height_desc"
+                           android:positiveButtonText="OK"
+                           android:negativeButtonText="Cancel"
+                           android:dialogLayout="@layout/preference_seekbar_dialog" />
+                       <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                           android:key="@string/prefer_portrait_multikey_width"
+                           android:title="@string/prefer_multikey_width_title"
+                           android:summary="@string/prefer_multikey_width_desc"
+                           android:positiveButtonText="OK"
+                           android:negativeButtonText="Cancel"
+                           android:dialogLayout="@layout/preference_seekbar_dialog" />
+                       <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                           android:key="@string/prefer_portrait_key_height"
+                           android:title="@string/prefer_key_height_title"
+                           android:summary="@string/prefer_key_height_desc"
+                           android:positiveButtonText="OK"
+                           android:negativeButtonText="Cancel"
+                           android:dialogLayout="@layout/preference_seekbar_dialog" />
+                       <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                           android:key="@string/prefer_portrait_botton_padding_height"
+                           android:title="@string/prefer_botton_padding_height_title"
+                           android:summary="@string/prefer_botton_padding_height_desc"
+                           android:positiveButtonText="OK"
+                           android:negativeButtonText="Cancel"
+                           android:dialogLayout="@layout/preference_seekbar_dialog" />
+                   </PreferenceCategory>
+                   
+                   <PreferenceCategory android:title="@string/prefer_keys_screen_landscape_category_title">
+                       <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                           android:key="@string/prefer_landscape_multikey_height"
+                           android:title="@string/prefer_multikey_height_title"
+                           android:summary="@string/prefer_multikey_height_desc"
+                           android:positiveButtonText="OK"
+                           android:negativeButtonText="Cancel"
+                           android:dialogLayout="@layout/preference_seekbar_dialog" />
+                       <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                           android:key="@string/prefer_landscape_key_height"
+                           android:title="@string/prefer_key_height_title"
+                           android:summary="@string/prefer_key_height_desc"
+                           android:positiveButtonText="OK"
+                           android:negativeButtonText="Cancel"
+                           android:dialogLayout="@layout/preference_seekbar_dialog" />
+                       <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                           android:key="@string/prefer_landscape_botton_padding_height"
+                           android:title="@string/prefer_botton_padding_height_title"
+                           android:summary="@string/prefer_botton_padding_height_desc"
+                           android:positiveButtonText="OK"
+                           android:negativeButtonText="Cancel"
+                           android:dialogLayout="@layout/preference_seekbar_dialog" />
+                   </PreferenceCategory>    
+             </PreferenceScreen>
+        </PreferenceCategory>
+        <PreferenceCategory android:title="@string/prefer_suggestions_category_title">
+            <SwitchPreference
+                android:key="@string/prefer_suggestions_functionality"
+                android:title="@string/prefer_suggestions_functionality_title"
+                android:summary="@string/prefer_suggestions_functionality_desc"
+                android:defaultValue="true" /> 
+             <CheckBoxPreference
+                    android:key="@string/prefer_suggestions_accents"
+                    android:title="@string/prefer_suggestions_accents_title"
+                    android:summary="@string/prefer_suggestions_accents_desc"
+                    android:defaultValue="true" />
+            <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                   android:key="@string/prefer_suggestions_candidates_amount"
+                   android:title="@string/prefer_suggestions_candidates_amount_title"
+                   android:summary="@string/prefer_suggestions_candidates_amount_desc"
+                   android:positiveButtonText="OK"
+                   android:negativeButtonText="Cancel"
+                   android:dialogLayout="@layout/preference_seekbar_dialog"
+                        />
+            <ListPreference
+                   android:key="@string/prefer_suggestions_min_depth"
+                   android:title="@string/prefer_suggestions_min_depth_title"
+                   android:summary="@string/prefer_suggestions_min_depth_desc"
+                   android:defaultValue="2"
+                   android:entries="@array/prefer_suggestions_min_depth_list_array"
+                   android:entryValues="@array/prefer_suggestions_min_depth_list_values"
+               />
+           <PreferenceScreen 
+               android:key="@string/prefer_suggestions_advanced_screen"
+               android:title="@string/prefer_suggestions_advanced_screen_desc"> 
+
+               <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                   android:key="@string/prefer_suggestions_candidates_dimens_total_height"
+                   android:title="@string/prefer_suggestions_candidates_dimens_total_height_title"
+                   android:summary="@string/prefer_suggestions_candidates_dimens_total_height_desc"
+                   android:positiveButtonText="OK"
+                   android:negativeButtonText="Cancel"
+                   android:dialogLayout="@layout/preference_seekbar_dialog"
+                />
+               <com.gigantbuttonskeyboard.preferences.SeekBarDialogPreference
+                   android:key="@string/prefer_suggestions_candidates_dimens_font_size"
+                   android:title="@string/prefer_suggestions_candidates_dimens_font_size_title"
+                   android:summary="@string/prefer_suggestions_candidates_dimens_font_size_desc"
+                   android:positiveButtonText="OK"
+                   android:negativeButtonText="Cancel"
+                   android:dialogLayout="@layout/preference_seekbar_dialog"
+                />
+           </PreferenceScreen>
+        </PreferenceCategory>
+        <PreferenceCategory android:title="@string/prefer_reset_category_title">
+           <PreferenceScreen 
+               android:key="@string/prefer_reset_screen"
+               android:title="@string/prefer_reset_screen_title"
+               android:summary="@string/prefer_reset_screen_desc">
+               
+               <Preference 
+                       android:key="@string/prefer_reset_global"
+                       android:title="@string/prefer_reset_global_title"
+                       android:summary="@string/prefer_reset_global_desc" /> 
+               
+               <PreferenceCategory android:title="@string/prefer_suggestions_reset_category_title">
+                   <Preference 
+                       android:key="@string/prefer_reset_current_suggestions"
+                       android:title="@string/prefer_reset_current_suggestions_title"
+                       android:summary="@string/prefer_reset_current_suggestions_desc" /> 
+                   <Preference 
+                       android:key="@string/prefer_reset_all_suggestions"
+                       android:title="@string/prefer_reset_all_suggestions_title"
+                       android:summary="@string/prefer_reset_all_suggestions_desc" /> 
+               </PreferenceCategory>
+            </PreferenceScreen>
+        </PreferenceCategory>
+        <PreferenceCategory android:title="@string/prefer_about_category_title">
+            <Preference 
+                android:key="@string/prefer_terms"
+                android:title="@string/prefer_terms_title" />
+            <Preference 
+                android:key="@string/prefer_credits"
+                android:title="@string/prefer_credits_title" />
+            <Preference 
+                android:key="@string/tutorial_dialog"
+                android:title="@string/tutorial_dialog_title" />
+        </PreferenceCategory>   
+</PreferenceScreen>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2008, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Title for Latin keyboard  -->
+    <string name="ime_name">Lumberjack Keyboard</string>
+    <string name="app_current_version_code_key">app_version_code_key</string>
+    <string name="app_version_incompatible_message">Current app version incompatible with previous version - cleaning application data</string>
+    
+    <!-- Configuration activity  -->
+    <string name="configuration_activity_name">Lumberjack Keyboard</string>
+    <string name="configuration_activity_heading_1">Required to start</string>
+    <string name="go_to_ime_preferences_button_label">Enable keyboard in preferences</string>
+    <string name="enable_keyboard_label">Use Lumberjack Keyboard</string>
+    <string name="configuration_activity_heading_2">Additional tools</string>
+    <string name="keyboard_settings_label">Keybord settings</string>
+    <string name="how_to_use_label">How to use</string>
+    <string name="train_label">Train typing</string>
+    <string name="donate_label">Donate by watching advertisement</string>
+    <string name="about_label">About</string>
+    
+    <!-- How to use activity -->
+    <string name="how_to_use_activity_name">How to use</string>
+    <string name="how_to_use_step_1_description">To <b>type central letter</b> of the button e.g. "<b>W</b>" - tap anywhere inside the button.</string>
+    <string name="how_to_use_step_2_description">To <b>type right letter</b> of the button e.g. "<b>E</b>" - touch anywhere inside the button and slide your finger to the right.</string>
+    <string name="how_to_use_step_3_description">To <b>type left letter</b> of the button e.g. "<b>Q</b>" - touch anywhere inside the button and slide your finger to the left.</string>
+    <string name="how_to_use_step_4_description">To <b>type top character</b> of the button e.g. "<b>;</b>" - touch anywhere inside the button and slide your finger up.</string>
+    <string name="how_to_use_step_5_description">To <b>type bottom character</b> of the button e.g. "<b>*</b>" - touch anywhere inside the button and slide your finger down.</string>
+    <string name="how_to_use_step_6_description">You can keep the <b>button clicked and change direction</b> to get whatever character in the button.</string>
+    <string name="how_to_use_step_7_description">To <b>delete</b>, touch the button in the right bottom corner, slide your finger up, and keep it clicked.</string>
+    <string name="how_to_use_step_8_description">To <b>change keyboard layout</b> to regular, touch the button in the right bottom corner, slide your finger down. You can switch back using button near the left bottom corner.</string>
+    <string name="how_to_use_step_9_description">To <b>open keyboard settings</b>, touch the button in the left bottom corner and slide your finger down. </string>
+    <string name="how_to_use_step_10_description">Aby <b>włączyć/wyłączyć polskie znaki</b>, dotknij dolny środkowy przycisk i przesuń palec w dół. Aby wpisać polski znak należy przesuwać palec w odpowiedni róg przycisku.</string>
+    
+    <!-- About activity -->
+    <string name="about_activity_heading_1">About</string>
+    <string name="terms_label">Terms and Conditions</string>
+    <string name="credits_label">Credits</string>
+    
+    <!-- Labels on soft keys -->
+    <string name="settings_name">Keyboard settings</string>
+    <string name="select_language">Select Language</string>
+    <string name="language_selection_title">Select Language</string>
+    
+    
+    <string name="keyboard_current_language">prefer_keyboard_current_language</string>
+    <string name="default_keyboard_language">en</string>
+    
+    <string name="prefer_global_category_title">Global settings</string>
+    
+    <string name="prefer_keyboard_pro_version_switch">prefer_keyboard_pro_version_switch</string>
+    <string name="prefer_keyboard_pro_version_switch_title">Pro version</string>
+    <string name="prefer_keyboard_pro_version_switch_desc">Turn on pro version to enable all features</string>
+    
+    <string name="prefer_information_pro_title">Information</string>
+    <string name="prefer_information_pro_desc">Pro version will be enabled. Ad banner will be displayed below keyboard but ONLY with active WIFI connection.</string>
+    
+    <string name="prefer_keyboard_user_language">prefer_keyboard_user_language</string>
+    <string name="prefer_keyboard_user_language_title">Keyboard language</string>
+    <string name="prefer_keyboard_user_language_desc">Set language for the keyboard. By default language is equal to the system language.</string>
+    
+    <!-- Keys for preferences -->
+    <string name="prefer_suggestions_category_title">Words suggestions settings</string>
+    
+    <string name="prefer_suggestions_functionality">prefer_suggestions_functionality</string>
+    <string name="prefer_suggestions_functionality_title">Suggestions</string>
+    <string name="prefer_suggestions_functionality_desc">Turns on/off suggestions functionality. Turning it off decreases ram memory usage.</string>
+
+    <string name="prefer_suggestions_accents">prefer_suggestions_accents</string>
+    <string name="prefer_suggestions_accents_title">Letters with accents</string>
+    <string name="prefer_suggestions_accents_desc">Show letter with accents in suggestion</string>
+    
+    <string name="prefer_suggestions_min_depth">prefer_suggestions_min_depth</string>
+    <string name="prefer_suggestions_min_depth_title">Set suggestions depth</string>
+    <string name="prefer_suggestions_min_depth_desc">Depth sets how many letters should be till end of the world to make suggestions from it.</string>
+    
+    <string name="prefer_global_advanced_screen">prefer_global_advanced_screen</string>
+    <string name="prefer_suggestions_advanced_screen">prefer_suggestions_advanced_screen</string>
+    <string name="prefer_suggestions_advanced_screen_desc">More settings</string>
+    
+    <string name="prefer_suggestions_word_amount_percents">prefer_amount_of_words_in_percents</string>
+    <string name="prefer_suggestions_word_amount_percents_title">Amount of words in percents</string>
+    <string name="prefer_suggestions_word_amount_percents_desc">Set amount of words in suggestions dictionary in percents unit.</string>
+    
+    <string name="prefer_suggestions_candidates_amount">prefer_amount_of_candidates</string>
+    <string name="prefer_suggestions_candidates_amount_title">Amount of candidates</string>
+    <string name="prefer_suggestions_candidates_amount_desc">Set amount of words show in suggestions bar.</string>
+    
+    <string name="prefer_suggestions_candidates_dimens_total_height">prefer_suggestions_candidates_dimens_total_height</string>
+    <string name="prefer_suggestions_candidates_dimens_total_height_title">Suggestions bar height</string>
+    <string name="prefer_suggestions_candidates_dimens_total_height_desc">Set heigh of suggestions bar.</string>
+    
+    <string name="prefer_suggestions_candidates_dimens_font_size">prefer_suggestions_candidates_dimens_font_size</string>
+    <string name="prefer_suggestions_candidates_dimens_font_size_title">Suggestions font size</string>
+    <string name="prefer_suggestions_candidates_dimens_font_size_desc">Set suggestions font size in percents.</string>
+                
+    <string name="prefer_multikey_sensitivy">prefer_multikey_sensitivy</string>
+    <string name="prefer_multikey_sensitivy_title">\"Sliding\" buttons sensivity</string>
+    <string name="prefer_multikey_sensitivy_desc">Set sensivity for button sliding while typing on \"sliding\" keyboard.</string>
+    <string name="prefer_multikey_sensitivy_seek_bar_desc">Set sensivity for \"sliding\" buttons. Greater value means lower distance for finger to move in order to change letter on the key.</string>
+
+    <string name="prefer_show_popup">prefer_show_popup</string>
+    <string name="prefer_show_popup_title">Show popup letter</string>
+    <string name="prefer_show_popup_desc">Turn on/off currently pushed letter popup icon.</string>
+        
+    <string name="prefer_keep_accents">prefer_keep_accents</string>
+    <string name="prefer_keep_accents_title">Pernament mode of letters with accents</string>
+    <string name="prefer_keep_accents_desc">If turned on it make letters with accents mode pernament.</string>
+    
+    <string name="prefer_keys_screen_portrait_category_title">Portrait orientation settings</string>
+    <string name="prefer_keys_screen_landscape_category_title">Landscape orientation settings</string>
+    
+    <string name="prefer_portrait_multikey_height">prefer_portrait_multikey_height</string>
+    <string name="prefer_portrait_multikey_width">prefer_portrait_multikey_width</string>
+    <string name="prefer_landscape_multikey_height">prefer_landscape_multikey_height</string>
+    <string name="prefer_multikey_height_title">\"Sliding\" buttons height</string>
+    <string name="prefer_multikey_width_title">\"Sliding\" buttons width</string>
+    <string name="prefer_multikey_height_desc">Set height of the keyboard buttons for \"sliding\" mode.</string>
+    <string name="prefer_multikey_width_desc">Set width of the keyboard buttons for \"sliding\" mode.</string>
+    
+    <string name="prefer_portrait_key_height">prefer_portrait_key_height</string>
+    <string name="prefer_portrait_key_width">prefer_portrait_key_width</string>
+    <string name="prefer_landscape_key_height">prefer_landscape_key_height</string>
+    <string name="prefer_key_height_title">Regular keys height</string>
+    <string name="prefer_key_width_title">Regular keys width</string>
+    <string name="prefer_key_height_desc">Set height of the keyboard keys for regular mode.</string>
+    
+    <string name="prefer_portrait_botton_padding_height">prefer_portrait_botton_padding_height</string>
+    <string name="prefer_landscape_botton_padding_height">prefer_landscape_botton_padding_height</string>
+    <string name="prefer_botton_padding_height_title">Space below keyboard</string>
+    <string name="prefer_botton_padding_height_desc">Set height of the space below the keyboard.</string>
+    
+    <string name="prefer_reset_category_title">Reset settings</string>
+    <string name="prefer_reset_screen">prefer_reset_screen</string>
+    <string name="prefer_reset_screen_title">Keyboard reset</string>
+    <string name="prefer_reset_screen_desc">Section for reset various of keyboards preferences</string>
+    <string name="prefer_suggestions_reset_category_title">Suggestions reset</string>
+    
+    <string name="prefer_reset_global">prefer_reset_global</string>
+    <string name="prefer_reset_global_title">Reset to factory defaults</string>
+    <string name="prefer_reset_global_desc">Reset of whole keyboard application to factory defauts.</string>
+    <string name="global_last_reset_time">global_last_reset_time</string>
+    
+    <string name="prefer_reset_current_suggestions">reset_current_suggestions</string>
+    <string name="prefer_reset_current_suggestions_title">Reset current suggestions</string>
+    <string name="prefer_reset_current_suggestions_desc">Reset suggestions dictionary to factory defaults for current language. It will remove all added words and restore all removed words.</string> 
+    <string name="current_suggestions_last_reset_time">current_suggestions_last_reset_time</string>
+    
+    <string name="prefer_reset_all_suggestions">reset_all_suggestions</string>
+    <string name="prefer_reset_all_suggestions_title">Reset all suggestions</string>
+    <string name="prefer_reset_all_suggestions_desc">Reset suggestions dictionary to factory defaults for all languages. It will remove all added words and restore all removed words.</string> 
+    <string name="all_suggestions_last_reset_time">all_suggestions_last_reset_time</string>
+    
+    <string name="prefer_about_category_title">About</string>
+    <string name="prefer_licence_information_title">Terms and Conditions/Credits</string>
+    <string name="prefer_terms">prefer_terms</string>
+    <string name="prefer_terms_title">Terms and Conditions</string>
+    <string name="prefer_credits">prefer_credits</string>
+    <string name="prefer_credits_title">Credits</string>
+
+    <string name="prefer_multi_letter_layout">prefer_multi_letter_mode</string>
+    <string name="prefer_multi_letter_layout_title">\"Sliding\" keyboard layout</string>
+    <string name="prefer_multi_letter_layout_desc">Set \"sliding\" keyboard layout to QWERTY like or old style 3x4</string>
+    
+    <string name="prefer_qwerty_layout">prefer_qwerty_mode</string>
+    <string name="prefer_qwerty_layout_title">QWERTY keyboard layout</string>
+    <string name="prefer_qwerty_layout_desc">Set qwerty keyboard layout to big or small</string>
+    
+    <string name="prefer_licence_acceptance">licence_acceptance</string>
+    <string name="licence_acceptance_checkbox_text">I accept</string>
+    <string name="licence_acceptance_accept_text">Accept</string>
+    <string name="licence_acceptance_decline_text">Decline</string>
+    
+    <string name="tutorial_dialog">tutorial_dialog</string>
+    <string name="tutorial_dialog_title">How to use it</string>  
+    <string name="tutorial_dialog_tap_desc">Tap anywhere to get character in the center.</string>
+    <string name="tutorial_dialog_slide_desc">Tap anywhere and slide in each direction to get side characters.</string>
+    <string name="tutorial_dialog_change_mode_desc">You can switch keyboard layout using the bottom right corner key.</string> 
+    
+    
+    <string name="add_new_word_message">Click to add this word</string>
+    <string name="preparing_suggestions_message">Preparing suggestions…</string>
+    
+    <string name="default_dialog_message">Do you sure you want to proceed?</string>
+    <string name="default_dialog_positive">Yes</string>
+    <string name="default_dialog_negative">No</string>
+    <string name="default_dialog_ok">OK</string>
+    
+    <string name="add_suggestion_dialog_message">Do you want to add \'%s\' to suggestions dictionary?</string>
+    <string name="remove_suggestion_dialog_message">Do you want to remove \'%s\' from suggestions dictionary?</string>
+    <string name="suggestion_added_message">New word added to suggestions dictionary</string>
+    <string name="suggestion_already_in_dictionary_message">Word already in suggestions dictionary</string>
+    <string name="suggestion_removed_message">Word removed from suggestions dictionary</string>
+    <string name="suggestion_not_exist_in_dictionary">Word does not exist in suggestions dictionary</string>
+    
+    <!-- Keys for quick menu -->
+    <string name="quick_menu_change_layout_text_view_desc">Switch layout</string>
+    <string name="quick_menu_settings_text_view_desc">Keyboard settings</string>
+    
+    
+    <!-- Keys for admob -->
+    <string name="test_banner_ad_unit_id">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="test_banner_ad_unit_id_init">ca-app-pub-3940256099942544~6300978111</string>
+    <string name="release_banner_ad_unit_id">ca-app-pub-3330410066583384/9680418953</string>
+    <string name="admob_app_id">ca-app-pub-3330410066583384~5249082953</string>
+    
+    <string name="seek_bar_dialog_button_title">Reset to defaults</string>
+    
+    <string name="suggestions_reloading_toast_message">Dictionary inconsistency detected. Partial regeneration is taking place, possible loss of some added words.</string>
+   
+    
+</resources>
