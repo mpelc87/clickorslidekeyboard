@@ -46,6 +46,7 @@
     <string name="how_to_use_step_7_description">Aby <b>usunąć</b> dotknij prawy dolny przycisk, przesuń palec górę i nie puszczaj.</string>
     <string name="how_to_use_step_8_description">Aby <b>zmienić wygląd klawiatury</b> na tradycyjny, dotknij prawy dolny przycisk i przesuń palec w dół. Możesz przełączyć z powrotem wygląd klikając w przycisk przy lewym dolnym rogu.</string>
     <string name="how_to_use_step_9_description">Aby <b>otworzyć ustawienia klawiatury</b>, dotknij lewy dolny przycisk i przesuń palec w dół.</string>
+    <string name="how_to_use_step_10_description">Aby <b>włączyć/wyłączyć polskie znaki</b>, dotknij dolny środkowy przycisk i przesuń palec w dół. Aby wpisać polski znak należy przesuwać palec w odpowiedni róg przycisku.</string>
     
     <!-- About activity -->
     <string name="about_activity_heading_1">O programie</string>
@@ -138,6 +139,7 @@
     <string name="prefer_portrait_key_width">prefer_portrait_key_width</string>
     <string name="prefer_landscape_key_height">prefer_landscape_key_height</string>
     <string name="prefer_key_height_title">Wysokość klawiszy tradycyjnych</string>
+    <string name="prefer_key_width_title">Szerokość klawiszy tradycyjnych</string>
     <string name="prefer_key_height_desc">Ustaw wysokość klawiszy dla trybu tradycyjnego.</string>
     
     <string name="prefer_portrait_botton_padding_height">prefer_portrait_botton_padding_height</string>
