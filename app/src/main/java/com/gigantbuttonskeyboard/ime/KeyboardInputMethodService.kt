@@ -1,6 +1,7 @@
 package com.gigantbuttonskeyboard.ime
 
 import android.inputmethodservice.InputMethodService
+import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.compose.runtime.getValue
@@ -46,6 +47,14 @@ class KeyboardInputMethodService : InputMethodService(),
                 currentInputConnection?.commitText(text, 1)
             }
 
+            override fun sendDeleteKey() {
+                sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
+            }
+
+            override fun deleteSurroundingTextInCodePoints(beforeLength: Int) {
+                currentInputConnection?.deleteSurroundingTextInCodePoints(beforeLength, 0)
+            }
+
             override fun getCursorCapsMode(): Int {
                 val inputType = currentInputEditorInfo?.inputType ?: return 0
                 return currentInputConnection?.getCursorCapsMode(inputType) ?: 0
@@ -83,7 +92,8 @@ class KeyboardInputMethodService : InputMethodService(),
                 MultikeyKeyboard(
                     content = uiState.content,
                     directions = uiState.directions,
-                    onKeyClick = ::onKey
+                    onKeyClick = ::onKey,
+                    onBackspace = ::onBackspace
                 )
             }
         }
@@ -130,7 +140,7 @@ class KeyboardInputMethodService : InputMethodService(),
     private fun onKey(primaryCode: Int) {
         when (primaryCode) {
             SpecialKeyCodes.ENTER -> {}
-            SpecialKeyCodes.DELETE -> {}
+            SpecialKeyCodes.DELETE -> onBackspace(1)
             SpecialKeyCodes.SHIFT -> {}
             SpecialKeyCodes.CANCEL -> {}
             SpecialKeyCodes.SETTINGS -> {}
@@ -144,6 +154,10 @@ class KeyboardInputMethodService : InputMethodService(),
                 }
             }
         }
+    }
+
+    private fun onBackspace(count: Int) {
+        uiState = inputController.handleBackspace(uiState, count)
     }
 
     /**
