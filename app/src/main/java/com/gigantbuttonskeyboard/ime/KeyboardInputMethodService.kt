@@ -1,5 +1,6 @@
 package com.gigantbuttonskeyboard.ime
 
+import android.content.Intent
 import android.inputmethodservice.InputMethodService
 import android.view.KeyEvent
 import android.view.View
@@ -24,6 +25,7 @@ import com.gigantbuttonskeyboard.compose.KeyboardUiState
 import com.gigantbuttonskeyboard.compose.KeyboardViewType
 import com.gigantbuttonskeyboard.compose.MultikeyKeyboard
 import com.gigantbuttonskeyboard.compose.SpecialKeyCodes
+import com.gigantbuttonskeyboard.preferences.ImePreferences
 
 /**
  * Compose based keyboard service.
@@ -53,6 +55,14 @@ class KeyboardInputMethodService : InputMethodService(),
 
             override fun deleteSurroundingTextInCodePoints(beforeLength: Int) {
                 currentInputConnection?.deleteSurroundingTextInCodePoints(beforeLength, 0)
+            }
+
+            override fun performEditorAction(actionId: Int) {
+                currentInputConnection?.performEditorAction(actionId)
+            }
+
+            override fun sendEnterKey() {
+                sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER)
             }
 
             override fun getCursorCapsMode(): Int {
@@ -139,13 +149,24 @@ class KeyboardInputMethodService : InputMethodService(),
      */
     private fun onKey(primaryCode: Int) {
         when (primaryCode) {
-            SpecialKeyCodes.ENTER -> {}
+            SpecialKeyCodes.ENTER -> {
+                val editorInfo = currentInputEditorInfo
+                uiState = inputController.handleEnter(
+                    state = uiState,
+                    imeOptions = editorInfo?.imeOptions ?: EditorInfo.IME_ACTION_UNSPECIFIED,
+                    inputType = editorInfo?.inputType ?: 0
+                )
+            }
             SpecialKeyCodes.DELETE -> onBackspace(1)
-            SpecialKeyCodes.SHIFT -> {}
-            SpecialKeyCodes.CANCEL -> {}
-            SpecialKeyCodes.SETTINGS -> {}
-            SpecialKeyCodes.SYMBOLS -> {}
-            SpecialKeyCodes.MODE_CHANGE_TO_LETTERS -> {}
+            SpecialKeyCodes.SHIFT -> {
+                uiState = inputController.handleShift(uiState)
+            }
+            SpecialKeyCodes.CANCEL -> requestHideSelf(0)
+            SpecialKeyCodes.SETTINGS -> openSettings()
+            SpecialKeyCodes.SYMBOLS -> uiState = uiState.copy(content = KeyboardContent.SYMBOLS)
+            SpecialKeyCodes.MODE_CHANGE_TO_LETTERS -> {
+                uiState = uiState.copy(content = resolveLetterContent(currentInputEditorInfo))
+            }
             SpecialKeyCodes.ACCENTS -> {}
             SpecialKeyCodes.EMOJI -> {}
             else -> {
@@ -158,6 +179,13 @@ class KeyboardInputMethodService : InputMethodService(),
 
     private fun onBackspace(count: Int) {
         uiState = inputController.handleBackspace(uiState, count)
+    }
+
+    private fun openSettings() {
+        val intent = Intent(this, ImePreferences::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        startActivity(intent)
     }
 
     /**

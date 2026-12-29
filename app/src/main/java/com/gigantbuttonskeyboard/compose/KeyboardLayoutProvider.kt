@@ -89,7 +89,7 @@ object KeyboardLayoutProvider {
                 center = KeyInfo(R.drawable.sym_keyboard_delete3, SpecialKeyCodes.DELETE),
                 top = KeyInfo(R.drawable.symbol_semicolon, ';'.code),
                 left = KeyInfo(R.drawable.symbol_exclamation_mark, '!'.code),
-                bottom = KeyInfo(R.drawable.sym_keyboard_change_layout, SpecialKeyCodes.CHANGE_LAYOUT),
+                bottom = emptyKey,
                 right = KeyInfo(R.drawable.sym_keyboard_enter, SpecialKeyCodes.ENTER)
             )
         )
@@ -180,7 +180,7 @@ object KeyboardLayoutProvider {
                 center = KeyInfo(R.drawable.sym_keyboard_delete3, SpecialKeyCodes.DELETE),
                 top = KeyInfo(R.drawable.symbol_close_brace, '}'.code),
                 left = KeyInfo(R.drawable.symbol_open_brace, '{'.code),
-                bottom = KeyInfo(R.drawable.sym_keyboard_change_layout, SpecialKeyCodes.CHANGE_LAYOUT),
+                bottom = emptyKey,
                 right = KeyInfo(R.drawable.sym_keyboard_enter, SpecialKeyCodes.ENTER)
             )
         )

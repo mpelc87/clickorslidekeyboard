@@ -88,6 +88,37 @@ class MultiKeyComponentTest {
     }
 
     @Test
+    fun holdBackspace_acceleratesDeleteCountAfterThreshold() {
+        val repeats = mutableListOf<Int>()
+
+        composeTestRule.mainClock.autoAdvance = false
+        composeTestRule.setContent {
+            MultiKeyComponent(
+                multiKeyInfo = backspaceKeyInfo,
+                onKeyClick = {},
+                onBackspace = { repeats.add(it) },
+                modifier = Modifier.size(200.dp).testTag("key")
+            )
+        }
+
+        composeTestRule.onNodeWithTag("key").performTouchInput {
+            down(center)
+        }
+        composeTestRule.mainClock.advanceTimeBy(
+            BackspaceRepeatConfig.INITIAL_DELAY_MS + BackspaceRepeatConfig.FAST_THRESHOLD_MS + 200L
+        )
+        composeTestRule.onNodeWithTag("key").performTouchInput {
+            up()
+        }
+
+        assertEquals("Expected initial ticks to delete 1 code point", 1, repeats.first())
+        assertTrue(
+            "Expected fast-backspace ticks after 2s to delete multiple code points",
+            repeats.last() >= 2
+        )
+    }
+
+    @Test
     fun dragRight_firesDirectionalKeyAndCancelsBackspaceRepeat() {
         val clicks = mutableListOf<Int>()
         val repeats = mutableListOf<Int>()

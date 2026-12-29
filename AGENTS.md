@@ -3,8 +3,9 @@
 ## Documentation maintenance (MANDATORY)
 
 - **[`docs/spec.md`](file:///d:/android/clickorslidekeyboard/docs/spec.md)** holds the product & business specification of the keyboard.
-- **[`docs/arch.md`](file:///d:/android/clickorslidekeyboard/docs/arch.md)** holds the technical architecture, domain model, decisions, and implementation status.
-- **Rule:** Whenever you make an implementation change or agree on a new product/technical decision with the user, you **must update `docs/spec.md` and/or `docs/arch.md` in the same step** so both documents stay accurate and up to date at all times. Specifically, after every change that updates the architecture, always update [`docs/arch.md`](file:///d:/android/clickorslidekeyboard/docs/arch.md).
+- **[`docs/arch.md`](file:///d:/android/clickorslidekeyboard/docs/arch.md)** holds **only the current technical architecture** of the application (diagrams, decisions, domain model, component responsibilities, testing strategy, and CI pipeline) — no checklists, task status, or roadmap items.
+- **[`docs/development_plan.md`](file:///d:/android/clickorslidekeyboard/docs/development_plan.md)** holds all development tracking, phases, milestones, checklists, and planned work.
+- **Rule:** Whenever you make an implementation change or agree on a new product/technical decision with the user, you **must update the relevant doc(s) in the same step**: product changes in `docs/spec.md`, architecture changes in `docs/arch.md`, and task/milestone progress in `docs/development_plan.md`.
 
 ## Workflow
 

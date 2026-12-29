@@ -8,21 +8,17 @@ flowchart TD
     IMS["KeyboardInputMethodService\n(InputMethodService + Lifecycle/SavedState/ViewModel owners)"]
     STATE["uiState: KeyboardUiState\n(Compose mutableStateOf)"]
     CV["ComposeView(this)"]
-    SUG["SuggestionStrip (Compose)\n[planned]"]
     MKK["MultikeyKeyboard (Compose)"]
-    EMO["EmojiKeyboard (Compose)\n[planned]"]
     LP["KeyboardLayoutProvider"]
     MKC["MultiKeyComponent\n(pointerInput gesture detector)"]
 
     IMS -->|owns & mutates| STATE
     IMS -->|onCreateInputView| CV
     CV -->|reads| STATE
-    CV --> SUG
-    CV -->|viewType == KEYBOARD| MKK
-    CV -->|viewType == EMOJI| EMO
+    CV --> MKK
     MKK --> LP
     MKK --> MKC
-    MKC -->|onKeyClick = ::onKey| IMS
+    MKC -->|onKeyClick / onBackspace| IMS
 ```
 
 ---
@@ -70,7 +66,7 @@ flowchart TD
 | `KeyboardUiState` | Single hoisted UI state observed by Compose | `content`, `directions`, `isCapsLock`, `viewType`, `suggestionsOn`, `suggestions` |
 | `KeyInfo` | Single character/action slot inside a Multi-key | `drawableId: Int`, `keyCode: Int`, `contentDescription: String?` |
 | `MultiKeyInfo` | 3×3 grid of `KeyInfo` representing one Multi-key | `keys: List<List<KeyInfo>>` |
-| `SpecialKeyCodes` | Negative/control key codes dispatched through `onKey` | `SHIFT (-1)`, `SYMBOLS (-2)`, `CANCEL (-3)`, `DELETE (-5)`, `ENTER (10)`, `SPACE (32)`, `MODE_CHANGE_TO_LETTERS (-22)`, `ACCENTS (-101)`, `SETTINGS (-103)`, `EMOJI (-105)` *(note: `CHANGE_LAYOUT (-102)` is scheduled for removal)* |
+| `SpecialKeyCodes` | Negative/control key codes dispatched through `onKey` | `SHIFT (-1)`, `SYMBOLS (-2)`, `CANCEL (-3)`, `DELETE (-5)`, `ENTER (10)`, `SPACE (32)`, `MODE_CHANGE_TO_LETTERS (-22)`, `ACCENTS (-101)`, `SETTINGS (-103)`, `EMOJI (-105)` |
 | `BackspaceRepeatConfig` | Repeat timing constants & acceleration curve for Backspace hold | `INITIAL_DELAY_MS (400)`, `REPEAT_INTERVAL_MS (50)`, `FAST_THRESHOLD_MS (2000)`, `deleteCount(repeatElapsedMs)` |
 
 ---
@@ -81,11 +77,10 @@ flowchart TD
   - Owns `uiState` (`mutableStateOf(KeyboardUiState())`).
   - Handles IME lifecycle callbacks (`onCreate`, `onCreateInputView`, `onStartInputView`, `onUpdateSelection`, `onFinishInputView`, `onFinishInput`, `onDestroy`).
   - Exposes `onKey(primaryCode: Int)` as the single dispatcher for all key actions, replacing `SoftOnKeyboardActionListener`.
-  - Interacts with Android's `InputConnection` (composing text, committing text, key events, cursor caps mode, extracted text).
-  - Coordinates suggestions engine, preferences repository, and language/locale setup (to be added in Sections 6, 7, and 10).
+  - Interacts with Android's `InputConnection` (committing text, key events, `deleteSurroundingTextInCodePoints`, `performEditorAction`, cursor caps mode).
 - **[`KeyboardInputController.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/ime/KeyboardInputController.kt):**
   - Pure Kotlin key-handling controller decoupled from `InputMethodService` via `InputConnectionAdapter` for fast JVM unit testing.
-  - Currently handles character entry (`handleCharacter`), backspace/fast-backspace (`handleBackspace`), and post-key capitalization synchronization.
+  - Handles character entry (`handleCharacter`), backspace/fast-backspace (`handleBackspace`), enter (`handleEnter`), shift/caps-lock (`handleShift` with injectable monotonic clock and `800 ms` double-tap), and post-key capitalization synchronization.
 - **[`MultikeyKeyboard.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/MultiKeyKeyboard.kt):**
   - Stateless composable rendering the rows and columns of `MultiKeyInfo` for a given `(content, directions)` pair and forwarding `onKeyClick` to the service.
   - Defaults to full width and one-third of the screen height (`LocalConfiguration.current.screenHeightDp / 3f`) so it sizes properly inside `InputMethodService`'s `WRAP_CONTENT` input frame.
@@ -96,40 +91,7 @@ flowchart TD
 
 ---
 
-## 5. Implementation Status
-
-- [x] **0.1** Compose `LifecycleOwner`, `ViewModelStoreOwner`, and `SavedStateRegistryOwner` in `KeyboardInputMethodService`.
-- [x] **0.2** Instantiate `ComposeView(this)` with the service context.
-- [x] **0.3** Register `.KeyboardInputMethodService` in `AndroidManifest.xml`.
-- [x] **0.4** Hoisted `KeyboardUiState` with decoupled `KeyboardContent` and `MultiKeyDirections`.
-- [x] **0.5** Single `onKey(primaryCode: Int)` dispatcher wired to `MultikeyKeyboard`.
-- [x] **1** Service lifecycle
-  - [x] **1.1** `onCreate`: lifecycle & saved-state initialization only *(suggestions init moved to Section 7; preferences listener moved to Section 10)*.
-  - [x] ~~**1.2** App version check and dictionary clean-up~~ *(dropped — obsolete legacy migration)*
-  - [x] ~~**1.3** Licence acceptance check~~ *(moved to Section 11: `ConfigurationActivity` / `About` onboarding)*
-  - [x] **1.4** `onCreateInputView`: reset `uiState` to `LETTERS_LOWERCASE` and `KEYBOARD` view type *(language refresh moved to Section 6)*.
-  - [x] **1.5** `onStartInputView`: reset `viewType` to `KEYBOARD` and choose initial `KeyboardContent` from `editorInfo.inputType` (`SYMBOLS` for number/phone/datetime, `LETTERS_UPPERCASE` / `LETTERS_LOWERCASE` based on `isCapsLock` and cursor caps mode) *(composing/suggestions reset moved to Section 7)*.
-  - [x] ~~**1.6** `onFinishInput` / `onFinishInputView` suggestion cleanup~~ *(moved to Section 7)*
-  - [x] ~~**1.7** `onDestroy` unregister preference listener~~ *(moved to Section 10)*
-  - [x] ~~**1.8** `onComputeInsets`~~ *(dropped — unnecessary without separate `CandidateView`; `super.onComputeInsets` already aligns content & visible insets for our single `ComposeView`)*
-- [x] ~~**2** Editor-type configuration (`configureForText`)~~ *(reorganized: Enter single-line/multi-line check moved to Section 3.3; password/email/no-suggestions rules moved to Section 7)*
-- [ ] **3** Key handling
-  - [x] **3.1** Character entry & shift sync (`handleCharacter` via `KeyboardInputController` / `InputConnectionAdapter`)
-  - [x] **3.2** Backspace + Compose long-press repeat & fast-backspace (`handleBackspace` via `KeyboardInputController`, `400 ms` initial delay, `50 ms` repeat interval, multi-code-point acceleration after `2 s`)
-  - [ ] **3.3** Enter (`handleEnter` — action vs `\n` from `currentInputEditorInfo`)
-  - [ ] **3.4** Shift & Caps Lock (`handleShift` + 800 ms double-tap)
-  - [ ] **3.5** Mode & action keys (`SYMBOLS`, `MODE_CHANGE_TO_LETTERS`, `CANCEL`, `SETTINGS`) + remove `CHANGE_LAYOUT`
-- [ ] **4** Shift / Caps Lock & auto-capitalization *(integrated with 1.5, 3.1, 3.4)*
-- [ ] **5** Layouts & Multi-key UI (`MORE_SYMBOLS`, layout variants, sizing/sensitivity/popup, tap animation & slide edge-highlight feedback; Phase 2: `NINE_WAY` & `PL`/`DE` accents)
-- [ ] **6** Language & locale management *(Phase 2)*
-- [ ] **7–8** Compose Suggestion strip, Coroutines dictionary engine, editor suggestion rules, composing buffer, cursor tracking & re-composing
-- [ ] **9** Compose Emoji keyboard
-- [ ] **10** Preferences repository & change handling
-- [ ] **11** App onboarding (licence/terms in `ConfigurationActivity` / `About`) & legacy cleanup
-
----
-
-## 6. Testing Strategy
+## 5. Testing Strategy
 
 Tests are written incrementally alongside each milestone rather than deferred to the end:
 
@@ -143,7 +105,7 @@ Tests are written incrementally alongside each milestone rather than deferred to
 
 ---
 
-## 7. CI Pipeline (GitHub Actions + SonarCloud)
+## 6. CI Pipeline (GitHub Actions + SonarCloud)
 
 - Workflow: [`.github/workflows/ci.yml`](file:///d:/android/clickorslidekeyboard/.github/workflows/ci.yml)
 - Triggers on `push` to `main`/`master` and on `pull_request`.
