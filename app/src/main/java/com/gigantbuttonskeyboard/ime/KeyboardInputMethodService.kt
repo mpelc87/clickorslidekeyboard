@@ -1,4 +1,4 @@
-package com.gigantbuttonskeyboard
+package com.gigantbuttonskeyboard.ime
 
 import android.inputmethodservice.InputMethodService
 import android.view.View
