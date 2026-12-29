@@ -87,6 +87,7 @@ flowchart TD
   - Currently handles character entry (`handleCharacter`) and post-character capitalization synchronization.
 - **[`MultikeyKeyboard.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/MultiKeyKeyboard.kt):**
   - Stateless composable rendering the rows and columns of `MultiKeyInfo` for a given `(content, directions)` pair and forwarding `onKeyClick` to the service.
+  - Defaults to full width and one-third of the screen height (`LocalConfiguration.current.screenHeightDp / 3f`) so it sizes properly inside `InputMethodService`'s `WRAP_CONTENT` input frame.
 - **[`MultiKeyComponent.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/MultiKeyComponent.kt):**
   - Renders the 3×3 sub-grid of icons for one Multi-key and runs the `pointerInput` tap/drag gesture detector.
 - **[`KeyboardLayoutProvider.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/KeyboardLayoutProvider.kt):**
@@ -118,7 +119,7 @@ flowchart TD
   - [ ] **3.4** Shift & Caps Lock (`handleShift` + 800 ms double-tap)
   - [ ] **3.5** Mode & action keys (`SYMBOLS`, `MODE_CHANGE_TO_LETTERS`, `CANCEL`, `SETTINGS`) + remove `CHANGE_LAYOUT`
 - [ ] **4** Shift / Caps Lock & auto-capitalization *(integrated with 1.5, 3.1, 3.4)*
-- [ ] **5** Layouts & Multi-key UI (`MORE_SYMBOLS`, layout variants, sizing/sensitivity/popup; Phase 2: `NINE_WAY` & `PL`/`DE` accents)
+- [ ] **5** Layouts & Multi-key UI (`MORE_SYMBOLS`, layout variants, sizing/sensitivity/popup, tap animation & slide edge-highlight feedback; Phase 2: `NINE_WAY` & `PL`/`DE` accents)
 - [ ] **6** Language & locale management *(Phase 2)*
 - [ ] **7–8** Compose Suggestion strip, Coroutines dictionary engine, editor suggestion rules, composing buffer, cursor tracking & re-composing
 - [ ] **9** Compose Emoji keyboard
