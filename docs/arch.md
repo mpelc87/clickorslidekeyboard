@@ -1,7 +1,7 @@
 # Technical Architecture (`arch.md`)
 
 ## 1. Architecture Overview
-The keyboard is an Android `InputMethodService` transitioning from a legacy Android `KeyboardView` / XML implementation (`SoftKeyboard.kt`) to a **Jetpack Compose** implementation rooted in [`KeyboardInputMethodService.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/KeyboardInputMethodService.kt).
+The keyboard is an Android `InputMethodService` transitioning from a legacy Android `KeyboardView` / XML implementation (`SoftKeyboard.kt`) to a **Jetpack Compose** implementation rooted in [`KeyboardInputMethodService.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/ime/KeyboardInputMethodService.kt). New IME service and logic classes live in `com.gigantbuttonskeyboard.ime`, and Compose UI components live in `com.gigantbuttonskeyboard.compose`, keeping new code separated from the retired legacy classes in the root package.
 
 ```mermaid
 flowchart TD
@@ -30,7 +30,7 @@ flowchart TD
 ## 2. Key Architectural Decisions
 
 1. **Single IME Service in Manifest:**
-   - [`AndroidManifest.xml`](file:///d:/android/clickorslidekeyboard/app/src/main/AndroidManifest.xml) registers `.KeyboardInputMethodService` in place of the legacy `SoftKeyboard`.
+   - [`AndroidManifest.xml`](file:///d:/android/clickorslidekeyboard/app/src/main/AndroidManifest.xml) registers `.ime.KeyboardInputMethodService` in place of the legacy `SoftKeyboard`.
 2. **Compose in `InputMethodService`:**
    - `InputMethodService` does not inherit from `ComponentActivity`, so `KeyboardInputMethodService` directly implements `LifecycleOwner`, `ViewModelStoreOwner`, and `SavedStateRegistryOwner` and attaches them to `window.window.decorView` via `setViewTree*Owner` before creating the `ComposeView`.
    - `ComposeView` is instantiated with the service context (`ComposeView(this)`), **not** `baseContext`, so IME theme, resources, and runtime locale changes resolve properly.
@@ -76,13 +76,13 @@ flowchart TD
 
 ## 4. Component Responsibilities
 
-- **[`KeyboardInputMethodService.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/KeyboardInputMethodService.kt):**
+- **[`KeyboardInputMethodService.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/ime/KeyboardInputMethodService.kt):**
   - Owns `uiState` (`mutableStateOf(KeyboardUiState())`).
   - Handles IME lifecycle callbacks (`onCreate`, `onCreateInputView`, `onStartInputView`, `onUpdateSelection`, `onFinishInputView`, `onFinishInput`, `onDestroy`).
   - Exposes `onKey(primaryCode: Int)` as the single dispatcher for all key actions, replacing `SoftOnKeyboardActionListener`.
   - Interacts with Android's `InputConnection` (composing text, committing text, key events, cursor caps mode, extracted text).
   - Coordinates suggestions engine, preferences repository, and language/locale setup (to be added in Sections 6, 7, and 10).
-- **[`KeyboardInputController.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/KeyboardInputController.kt):**
+- **[`KeyboardInputController.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/ime/KeyboardInputController.kt):**
   - Pure Kotlin key-handling controller decoupled from `InputMethodService` via `InputConnectionAdapter` for fast JVM unit testing.
   - Currently handles character entry (`handleCharacter`) and post-character capitalization synchronization.
 - **[`MultikeyKeyboard.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/MultiKeyKeyboard.kt):**

@@ -1,19 +1,34 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
+# Built application files
+*.apk
+*.aab
+*.ap_
 /build
 /captures
-.externalNativeBuild
-.cxx
-.idea
-pass.rar
-local.properties
-.artifacts/
 
+# Local configuration & secrets
+local.properties
+*.jks
+*.keystore
+pass.rar
+
+# Gradle, Kotlin & build caches
+.gradle/
+.kotlin/
+.externalNativeBuild/
+.cxx/
+.scannerwork/
+
+# IDE files
+*.iml
+.idea/
+
+# Logs & dumps
+*.log
+*.hprof
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project artifacts
+.artifacts/

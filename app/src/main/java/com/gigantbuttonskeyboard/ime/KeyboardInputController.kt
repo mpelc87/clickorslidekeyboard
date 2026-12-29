@@ -1,4 +1,4 @@
-package com.gigantbuttonskeyboard
+package com.gigantbuttonskeyboard.ime
 
 import com.gigantbuttonskeyboard.compose.KeyboardContent
 import com.gigantbuttonskeyboard.compose.KeyboardUiState
