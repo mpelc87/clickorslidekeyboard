@@ -77,9 +77,12 @@ Complete all Phase 1 US English pages and tactile visual polish.
   - Make the slide sensitivity threshold in `MultiKeyComponent` configurable.
 - [ ] **2.4 Key Popup Preview**
   - Implement an optional Compose popup/overlay showing the currently targeted character/action while tapping or sliding on a Multi-key.
-- [ ] **2.5 Tests & Verification**
+- [ ] **2.5 Tap & Slide Visual Feedback**
+  - Animate the tapped Multi-key button on press/release (e.g., press highlight/scale feedback).
+  - Highlight the corresponding key edge with a color change while sliding in a direction so the active swipe target is clearly indicated.
+- [ ] **2.6 Tests & Verification**
   - **JVM unit tests (`app/src/test`):** 5-way drag-offset → direction mapping (dead-zone, slide sensitivity threshold, cardinal boundaries) and `KeyboardLayoutProvider` invariants (all Phase 1 pages/variants complete, valid key codes, no missing slots).
-  - **Compose UI tests (`app/src/androidTest`):** `MultiKeyComponent` center tap vs 4-way drag dispatch and key popup preview visibility.
+  - **Compose UI tests (`app/src/androidTest`):** `MultiKeyComponent` center tap vs 4-way drag dispatch, key popup preview visibility, and tap/slide visual feedback state.
 
 ### Milestone 3: Word Suggestions & User Dictionary (`arch.md` §7–8)
 Rewrite the suggestion engine cleanly with Kotlin Coroutines and build a Compose suggestion strip.

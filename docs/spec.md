@@ -37,6 +37,7 @@ The keyboard displays one of the following character/action pages at a time:
 
 ### 3.2 Typing & Special Keys
 - **Character entry:** Tapping or sliding on a multi-key enters the selected letter, number, or symbol.
+- **Tap & slide visual feedback:** Tapping a multi-key plays a press animation on the button, and sliding highlights the corresponding key edge with a color change to indicate the active direction.
 - **Shift / Caps Lock:**
   - Single tap toggles shift for the next letter (or follows automatic cursor capitalization from the target text field).
   - Double-tap within 800 ms toggles **Caps Lock**.
