@@ -9,6 +9,8 @@ import com.gigantbuttonskeyboard.compose.KeyboardUiState
  */
 interface InputConnectionAdapter {
     fun commitText(text: CharSequence)
+    fun sendDeleteKey()
+    fun deleteSurroundingTextInCodePoints(beforeLength: Int)
     fun getCursorCapsMode(): Int
 }
 
@@ -26,7 +28,26 @@ class KeyboardInputController(
         if (primaryCode <= 0 || !Character.isValidCodePoint(primaryCode)) return state
 
         input.commitText(String(Character.toChars(primaryCode)))
+        return syncLetterContent(state)
+    }
 
+    /**
+     * Deletes one code unit via key event (supporting selections and editor quirks)
+     * or multiple code points directly during fast backspace, then synchronizes
+     * letter capitalization.
+     */
+    fun handleBackspace(state: KeyboardUiState, count: Int = 1): KeyboardUiState {
+        if (count <= 0) return state
+
+        if (count == 1) {
+            input.sendDeleteKey()
+        } else {
+            input.deleteSurroundingTextInCodePoints(count)
+        }
+        return syncLetterContent(state)
+    }
+
+    private fun syncLetterContent(state: KeyboardUiState): KeyboardUiState {
         val nextContent = when (state.content) {
             KeyboardContent.LETTERS_LOWERCASE,
             KeyboardContent.LETTERS_UPPERCASE -> resolveLetterContent(state)

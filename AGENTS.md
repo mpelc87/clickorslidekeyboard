@@ -15,6 +15,7 @@
 - **Clean architecture & no over-engineering:** Keep the architecture clean, simple, and proportional to the problem — avoid unnecessary abstractions, layers, or premature generalizations.
 - **Prefer core library APIs:** Prefer calling standard/core library and platform APIs over writing custom code that duplicates them.
 - **Post-change quick review:** After each change, run a quick review of the diff and fix any issues with severity **HIGH** and above before reporting back.
+- **Post-change simplification pass:** Immediately after each code change, review the diff for opportunities to simplify code and replace custom helpers/logic with standard library, Compose, or Android platform APIs (removing dead code, redundant lambdas, unused parameters, and unnecessary dependencies), and apply those simplifications before reporting back.
 - **Descriptive git commits:** When committing changes, always provide a clear, concise title and a meaningful description body summarizing what changed and why.
 
 ## Building from the command line

@@ -71,6 +71,7 @@ flowchart TD
 | `KeyInfo` | Single character/action slot inside a Multi-key | `drawableId: Int`, `keyCode: Int`, `contentDescription: String?` |
 | `MultiKeyInfo` | 3×3 grid of `KeyInfo` representing one Multi-key | `keys: List<List<KeyInfo>>` |
 | `SpecialKeyCodes` | Negative/control key codes dispatched through `onKey` | `SHIFT (-1)`, `SYMBOLS (-2)`, `CANCEL (-3)`, `DELETE (-5)`, `ENTER (10)`, `SPACE (32)`, `MODE_CHANGE_TO_LETTERS (-22)`, `ACCENTS (-101)`, `SETTINGS (-103)`, `EMOJI (-105)` *(note: `CHANGE_LAYOUT (-102)` is scheduled for removal)* |
+| `BackspaceRepeatConfig` | Repeat timing constants & acceleration curve for Backspace hold | `INITIAL_DELAY_MS (400)`, `REPEAT_INTERVAL_MS (50)`, `FAST_THRESHOLD_MS (2000)`, `deleteCount(repeatElapsedMs)` |
 
 ---
 
@@ -84,7 +85,7 @@ flowchart TD
   - Coordinates suggestions engine, preferences repository, and language/locale setup (to be added in Sections 6, 7, and 10).
 - **[`KeyboardInputController.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/ime/KeyboardInputController.kt):**
   - Pure Kotlin key-handling controller decoupled from `InputMethodService` via `InputConnectionAdapter` for fast JVM unit testing.
-  - Currently handles character entry (`handleCharacter`) and post-character capitalization synchronization.
+  - Currently handles character entry (`handleCharacter`), backspace/fast-backspace (`handleBackspace`), and post-key capitalization synchronization.
 - **[`MultikeyKeyboard.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/MultiKeyKeyboard.kt):**
   - Stateless composable rendering the rows and columns of `MultiKeyInfo` for a given `(content, directions)` pair and forwarding `onKeyClick` to the service.
   - Defaults to full width and one-third of the screen height (`LocalConfiguration.current.screenHeightDp / 3f`) so it sizes properly inside `InputMethodService`'s `WRAP_CONTENT` input frame.
@@ -114,7 +115,7 @@ flowchart TD
 - [x] ~~**2** Editor-type configuration (`configureForText`)~~ *(reorganized: Enter single-line/multi-line check moved to Section 3.3; password/email/no-suggestions rules moved to Section 7)*
 - [ ] **3** Key handling
   - [x] **3.1** Character entry & shift sync (`handleCharacter` via `KeyboardInputController` / `InputConnectionAdapter`)
-  - [ ] **3.2** Backspace + Compose long-press repeat & fast-backspace
+  - [x] **3.2** Backspace + Compose long-press repeat & fast-backspace (`handleBackspace` via `KeyboardInputController`, `400 ms` initial delay, `50 ms` repeat interval, multi-code-point acceleration after `2 s`)
   - [ ] **3.3** Enter (`handleEnter` — action vs `\n` from `currentInputEditorInfo`)
   - [ ] **3.4** Shift & Caps Lock (`handleShift` + 800 ms double-tap)
   - [ ] **3.5** Mode & action keys (`SYMBOLS`, `MODE_CHANGE_TO_LETTERS`, `CANCEL`, `SETTINGS`) + remove `CHANGE_LAYOUT`
