@@ -49,7 +49,6 @@ object SpecialKeyCodes {
     const val SPACE = 32
     const val MODE_CHANGE_TO_LETTERS = -22
     const val ACCENTS = -101
-    const val CHANGE_LAYOUT = -102
     const val SETTINGS = -103
     const val EMOJI = -105
 }

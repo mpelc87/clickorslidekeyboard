@@ -42,28 +42,28 @@ Make the 5-way US keyboard fully functional for everyday typing.
   - Implement `handleCharacter(primaryCode)` in `KeyboardInputMethodService` via pure Kotlin `KeyboardInputController` / `InputConnectionAdapter` to commit characters via `currentInputConnection`.
   - Handle space and word separators cleanly (preparing hook points for composing text in Milestone 3).
   - After typing a letter, automatically transition from `LETTERS_UPPERCASE` back to `LETTERS_LOWERCASE` unless `isCapsLock` is active, and re-sync with `getCursorCapsMode` when appropriate.
-- [ ] **1.2 Backspace, Repeat & Fast Backspace (`arch.md` §3.2)**
-  - Implement single-tap deletion via `InputConnection.deleteSurroundingText(1, 0)` (or `sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)` as needed).
-  - Add Compose press-and-hold gesture support for Backspace: 400 ms initial delay, 50 ms repeat interval, accelerating after 2 seconds into fast backspace (deleting multiple characters per tick).
-- [ ] **1.3 Enter / Editor Action (`arch.md` §3.3)**
-  - Inspect `currentInputEditorInfo` (`imeOptions` / `TYPE_TEXT_FLAG_MULTI_LINE`):
-    - Multi-line fields: insert newline (`\n`).
-    - Single-line fields: perform the editor action (`Search`, `Send`, `Go`, `Next`, `Done`) via `InputConnection.performEditorAction(...)` or default key event.
-- [ ] **1.4 Shift & Caps Lock (`arch.md` §3.4, §4)**
-  - Implement `handleShift()`:
+- [x] **1.2 Backspace, Repeat & Fast Backspace (`arch.md` §3.2)**
+  - Implement single-tap deletion via `InputConnection.sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)` and fast-backspace via `deleteSurroundingTextInCodePoints`.
+  - Add Compose press-and-hold gesture support for Backspace: 400 ms initial delay, 50 ms repeat interval, accelerating after 2 seconds into fast backspace (deleting multiple code points per tick).
+- [x] **1.3 Enter / Editor Action (`arch.md` §3.3)**
+  - Inspect `currentInputEditorInfo` (`imeOptions` / `TYPE_TEXT_FLAG_MULTI_LINE` guarded by `TYPE_CLASS_TEXT`):
+    - Multi-line or no-action fields: send `KeyEvent.KEYCODE_ENTER` via `sendDownUpKeyEvents`.
+    - Single-line fields with an explicit action: perform the editor action (`Search`, `Send`, `Go`, `Next`, `Done`) via `InputConnection.performEditorAction(...)`.
+- [x] **1.4 Shift & Caps Lock (`arch.md` §3.4, §4)**
+  - Implement `handleShift()` with injectable monotonic clock and double-tap reset on typing/backspace/Enter:
     - Single tap toggles between `LETTERS_LOWERCASE` and `LETTERS_UPPERCASE` (and clears Caps Lock if active).
     - Double-tap within 800 ms enables **Caps Lock** (`isCapsLock = true`).
-  - Reflect Shift / Caps Lock visual state in the Shift key icon/styling.
-- [ ] **1.5 Mode & Action Keys (`arch.md` §3.5)**
-  - `SYMBOLS` (`-2`): toggle between `LETTERS_*` and `SYMBOLS` (and support switching to `MORE_SYMBOLS`).
+  - *(Follow-up: reflect Shift / Caps Lock visual state in the Shift key icon/styling.)*
+- [x] **1.5 Mode & Action Keys (`arch.md` §3.5)**
+  - `SYMBOLS` (`-2`): switch from `LETTERS_*` to `SYMBOLS` *(switching to `MORE_SYMBOLS` is covered in 2.1)*.
   - `MODE_CHANGE_TO_LETTERS` (`-22`): return to letters (respecting `isCapsLock` / cursor caps mode).
   - `CANCEL` (`-3`): hide/dismiss the keyboard (`requestHideSelf(0)`).
   - `SETTINGS` (`-103`): launch `ImePreferences` activity cleanly with `FLAG_ACTIVITY_NEW_TASK`.
-  - Remove deprecated `SpecialKeyCodes.CHANGE_LAYOUT` (`-102`) from `KeyboardModels.kt` and any unused references.
+  - Remove deprecated `SpecialKeyCodes.CHANGE_LAYOUT` (`-102`) from `KeyboardModels.kt` and `KeyboardLayoutProvider.kt`.
 - [ ] **1.6 Tests & Verification**
-  - **JVM unit tests (`app/src/test`):** Shift/Caps-Lock state transitions (including 800 ms double-tap with injectable clock), auto-capitalization sync, Enter action vs `\n` resolution, mode-switching (`LETTERS` ↔ `SYMBOLS` ↔ `MORE_SYMBOLS`), and character/backspace handling via a testable input adapter.
-  - **Compose UI test (`app/src/androidTest`):** Backspace press-and-hold repeat and fast-backspace acceleration.
-  - **Manual IME check:** Plain text, multi-line, and numeric/phone fields on device/emulator.
+  - [x] **JVM unit tests (`app/src/test`):** `KeyboardInputControllerTest` covers character entry, backspace/fast-backspace (`BackspaceRepeatConfig.deleteCount`), auto-capitalization sync, Enter action vs `KEYCODE_ENTER` resolution, and Shift/Caps-Lock state transitions (including 800 ms double-tap with injectable clock and timer reset on typing). *(Mode-switching `LETTERS` ↔ `SYMBOLS` ↔ `MORE_SYMBOLS` test deferred to 2.1 when `MORE_SYMBOLS` is added.)*
+  - [x] **Compose UI tests (`app/src/androidTest`):** `MultiKeyComponentTest` covers single tap, Backspace press-and-hold repeat + release suppression, fast-backspace acceleration after 2 s, drag cancellation of repeat, and cancelled gestures. *(Compiled; run on device/emulator via `connectedDebugAndroidTest`.)*
+  - [ ] **Manual IME check:** Plain text, multi-line, and numeric/phone fields on device/emulator.
 
 ### Milestone 2: Layouts & Multi-Key UX (`arch.md` §5 — Phase 1 Scope)
 Complete all Phase 1 US English pages and tactile visual polish.
