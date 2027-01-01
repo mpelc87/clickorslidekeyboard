@@ -24,27 +24,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlin.math.abs
-
-internal const val DEFAULT_SWIPE_THRESHOLD_PX = 50f
-
-/**
- * Resolves the target key code from a 3x3 [multiKeyInfo] grid given a pointer offset
- * ([dx], [dy]) relative to the initial touch-down position.
- */
-internal fun resolveMultiKeyCode(
-    multiKeyInfo: MultiKeyInfo,
-    dx: Float,
-    dy: Float,
-    threshold: Float = DEFAULT_SWIPE_THRESHOLD_PX
-): Int {
-    val keys = multiKeyInfo.keys
-    return when {
-        abs(dx) < threshold && abs(dy) < threshold -> keys[1][1].keyCode
-        abs(dx) > abs(dy) -> if (dx > 0) keys[1][2].keyCode else keys[1][0].keyCode
-        else -> if (dy > 0) keys[2][1].keyCode else keys[0][1].keyCode
-    }
-}
 
 @Composable
 fun MultiKeyComponent(
@@ -120,24 +99,27 @@ private suspend fun PointerInputScope.handleGestures(
         updateRepeatTarget(resolveKeyCode(Offset.Zero))
 
         try {
-            while (true) {
+            var tracking = true
+            while (tracking) {
                 val event = awaitPointerEvent()
                 val change = event.changes.firstOrNull { it.id == down.id }
                 if (change == null || change.isConsumed) {
                     // Pointer disappeared or gesture was consumed/cancelled elsewhere.
-                    break
-                }
-                val offset = change.position - down.position
-                val targetKeyCode = resolveKeyCode(offset)
-                if (!change.pressed) {
-                    if ((!hasRepeatedForCurrentKey || targetKeyCode != repeatingKeyCode) && targetKeyCode != 0) {
-                        onKeyClick(targetKeyCode)
+                    tracking = false
+                } else {
+                    val offset = change.position - down.position
+                    val targetKeyCode = resolveKeyCode(offset)
+                    if (!change.pressed) {
+                        if ((!hasRepeatedForCurrentKey || targetKeyCode != repeatingKeyCode) && targetKeyCode != 0) {
+                            onKeyClick(targetKeyCode)
+                        }
+                        tracking = false
+                    } else {
+                        updateRepeatTarget(targetKeyCode)
+                        if (offset.getDistance() > touchSlop) {
+                            change.consume()
+                        }
                     }
-                    break
-                }
-                updateRepeatTarget(targetKeyCode)
-                if (offset.getDistance() > touchSlop) {
-                    change.consume()
                 }
             }
         } finally {

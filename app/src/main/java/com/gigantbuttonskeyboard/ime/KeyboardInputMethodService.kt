@@ -2,7 +2,6 @@ package com.gigantbuttonskeyboard.ime
 
 import android.content.Intent
 import android.inputmethodservice.InputMethodService
-import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.compose.runtime.getValue
@@ -43,34 +42,7 @@ class KeyboardInputMethodService : InputMethodService(),
     private val savedStateRegistryController = SavedStateRegistryController.create(this)
     private val store = ViewModelStore()
 
-    private val inputController = KeyboardInputController(
-        object : InputConnectionAdapter {
-            override fun commitText(text: CharSequence) {
-                currentInputConnection?.commitText(text, 1)
-            }
-
-            override fun sendDeleteKey() {
-                sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
-            }
-
-            override fun deleteSurroundingTextInCodePoints(beforeLength: Int) {
-                currentInputConnection?.deleteSurroundingTextInCodePoints(beforeLength, 0)
-            }
-
-            override fun performEditorAction(actionId: Int) {
-                currentInputConnection?.performEditorAction(actionId)
-            }
-
-            override fun sendEnterKey() {
-                sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER)
-            }
-
-            override fun getCursorCapsMode(): Int {
-                val inputType = currentInputEditorInfo?.inputType ?: return 0
-                return currentInputConnection?.getCursorCapsMode(inputType) ?: 0
-            }
-        }
-    )
+    private val inputController = KeyboardInputController(ServiceInputConnectionAdapter(this))
 
     private var uiState by mutableStateOf(KeyboardUiState())
 
