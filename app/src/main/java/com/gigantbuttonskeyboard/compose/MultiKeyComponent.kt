@@ -26,41 +26,50 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
+internal const val DEFAULT_SWIPE_THRESHOLD_PX = 50f
+
+/**
+ * Resolves the target key code from a 3x3 [multiKeyInfo] grid given a pointer offset
+ * ([dx], [dy]) relative to the initial touch-down position.
+ */
+internal fun resolveMultiKeyCode(
+    multiKeyInfo: MultiKeyInfo,
+    dx: Float,
+    dy: Float,
+    threshold: Float = DEFAULT_SWIPE_THRESHOLD_PX
+): Int {
+    val keys = multiKeyInfo.keys
+    return when {
+        abs(dx) < threshold && abs(dy) < threshold -> keys[1][1].keyCode
+        abs(dx) > abs(dy) -> if (dx > 0) keys[1][2].keyCode else keys[1][0].keyCode
+        else -> if (dy > 0) keys[2][1].keyCode else keys[0][1].keyCode
+    }
+}
+
 @Composable
 fun MultiKeyComponent(
     multiKeyInfo: MultiKeyInfo,
     onKeyClick: (Int) -> Unit,
-    onBackspace: (Int) -> Unit,
+    onKeyRepeat: (keyCode: Int, count: Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val threshold = 50f // Threshold for swipe in pixels. Adjust as needed.
     val coroutineScope = rememberCoroutineScope()
     val currentMultiKeyInfo by rememberUpdatedState(multiKeyInfo)
     val currentOnKeyClick by rememberUpdatedState(onKeyClick)
-    val currentOnBackspace by rememberUpdatedState(onBackspace)
+    val currentOnKeyRepeat by rememberUpdatedState(onKeyRepeat)
 
-    val onUp: (Offset, Boolean) -> Unit = { offset, wasDrag ->
-        val keys = currentMultiKeyInfo.keys
-        val keyCode = when {
-            !wasDrag || (abs(offset.x) < threshold && abs(offset.y) < threshold) -> keys[1][1].keyCode
-            abs(offset.x) > abs(offset.y) -> if (offset.x > 0) keys[1][2].keyCode else keys[1][0].keyCode
-            else -> if (offset.y > 0) keys[2][1].keyCode else keys[0][1].keyCode
-        }
-        if (keyCode != 0) {
-            currentOnKeyClick(keyCode)
-        }
-    }
-
-    // Key pointerInput on Unit so case/content changes triggered by backspace
-    // repeat do not cancel the active hold gesture mid-press.
+    // Key pointerInput on Unit so case/content changes triggered by key repeat
+    // do not cancel the active hold gesture mid-press.
     Column(modifier = modifier
         .background(Color(0xFF222222))
         .pointerInput(Unit) {
             handleGestures(
                 coroutineScope = coroutineScope,
-                isBackspaceCenter = { currentMultiKeyInfo.keys[1][1].keyCode == SpecialKeyCodes.DELETE },
-                onBackspaceRepeat = { count -> currentOnBackspace(count) },
-                onUpCallback = onUp
+                resolveKeyCode = { offset ->
+                    resolveMultiKeyCode(currentMultiKeyInfo, offset.x, offset.y)
+                },
+                onKeyClick = { keyCode -> currentOnKeyClick(keyCode) },
+                onKeyRepeat = { keyCode, count -> currentOnKeyRepeat(keyCode, count) }
             )
         }) {
         multiKeyInfo.keys.forEach { row ->
@@ -75,29 +84,40 @@ fun MultiKeyComponent(
 
 private suspend fun PointerInputScope.handleGestures(
     coroutineScope: CoroutineScope,
-    isBackspaceCenter: () -> Boolean,
-    onBackspaceRepeat: (Int) -> Unit,
-    onUpCallback: (offset: Offset, wasDrag: Boolean) -> Unit
+    resolveKeyCode: (offset: Offset) -> Int,
+    onKeyClick: (Int) -> Unit,
+    onKeyRepeat: (keyCode: Int, count: Int) -> Unit
 ) {
     val touchSlop = viewConfiguration.touchSlop
     awaitEachGesture {
         val down = awaitFirstDown()
-        var wasDrag = false
-        var hasRepeated = false
+        var repeatingKeyCode: Int? = null
+        var hasRepeatedForCurrentKey = false
         var repeatJob: Job? = null
 
-        if (isBackspaceCenter()) {
-            repeatJob = coroutineScope.launch {
-                delay(BackspaceRepeatConfig.INITIAL_DELAY_MS)
-                var elapsedMs = 0L
-                while (isActive) {
-                    hasRepeated = true
-                    onBackspaceRepeat(BackspaceRepeatConfig.deleteCount(elapsedMs))
-                    elapsedMs += BackspaceRepeatConfig.REPEAT_INTERVAL_MS
-                    delay(BackspaceRepeatConfig.REPEAT_INTERVAL_MS)
+        fun updateRepeatTarget(targetKeyCode: Int) {
+            if (targetKeyCode == repeatingKeyCode) return
+            repeatJob?.cancel()
+            repeatJob = null
+            repeatingKeyCode = null
+            hasRepeatedForCurrentKey = false
+
+            if (KeyRepeatConfig.isRepeatable(targetKeyCode)) {
+                repeatingKeyCode = targetKeyCode
+                repeatJob = coroutineScope.launch {
+                    delay(KeyRepeatConfig.INITIAL_DELAY_MS)
+                    var elapsedMs = 0L
+                    while (isActive) {
+                        hasRepeatedForCurrentKey = true
+                        onKeyRepeat(targetKeyCode, KeyRepeatConfig.repeatCount(targetKeyCode, elapsedMs))
+                        elapsedMs += KeyRepeatConfig.REPEAT_INTERVAL_MS
+                        delay(KeyRepeatConfig.REPEAT_INTERVAL_MS)
+                    }
                 }
             }
         }
+
+        updateRepeatTarget(resolveKeyCode(Offset.Zero))
 
         try {
             while (true) {
@@ -108,18 +128,15 @@ private suspend fun PointerInputScope.handleGestures(
                     break
                 }
                 val offset = change.position - down.position
+                val targetKeyCode = resolveKeyCode(offset)
                 if (!change.pressed) {
-                    if (!hasRepeated) {
-                        onUpCallback(offset, wasDrag)
+                    if ((!hasRepeatedForCurrentKey || targetKeyCode != repeatingKeyCode) && targetKeyCode != 0) {
+                        onKeyClick(targetKeyCode)
                     }
                     break
                 }
-                if (!wasDrag && offset.getDistance() > touchSlop) {
-                    wasDrag = true
-                    repeatJob?.cancel()
-                    repeatJob = null
-                }
-                if (wasDrag) {
+                updateRepeatTarget(targetKeyCode)
+                if (offset.getDistance() > touchSlop) {
                     change.consume()
                 }
             }
@@ -146,6 +163,6 @@ fun MultiKeyComponentPreview() {
         onKeyClick = { keyCode ->
             Log.i("preview", "key clicked: $keyCode")
         },
-        onBackspace = {}
+        onKeyRepeat = { _, _ -> }
     )
 }

@@ -19,7 +19,7 @@ fun MultikeyKeyboard(
     content: KeyboardContent,
     directions: MultiKeyDirections = MultiKeyDirections.FIVE_WAY,
     onKeyClick: (Int) -> Unit,
-    onBackspace: (Int) -> Unit
+    onKeyRepeat: (keyCode: Int, count: Int) -> Unit
 ) {
     val layout = KeyboardLayoutProvider.getLayout(content, directions)
     val keyboardHeight = (LocalConfiguration.current.screenHeightDp / 3f).dp
@@ -41,7 +41,7 @@ fun MultikeyKeyboard(
                     MultiKeyComponent(
                         multiKeyInfo = multiKeyInfo,
                         onKeyClick = onKeyClick,
-                        onBackspace = onBackspace,
+                        onKeyRepeat = onKeyRepeat,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -53,17 +53,17 @@ fun MultikeyKeyboard(
 @Preview(showBackground = true, heightDp = 400, widthDp = 500)
 @Composable
 fun MultikeyKeyboardLowerCasePreview() {
-    MultikeyKeyboard(content = KeyboardContent.LETTERS_LOWERCASE, onKeyClick = {}, onBackspace = {})
+    MultikeyKeyboard(content = KeyboardContent.LETTERS_LOWERCASE, onKeyClick = {}, onKeyRepeat = { _, _ -> })
 }
 
 @Preview(showBackground = true, heightDp = 400, widthDp = 500)
 @Composable
 fun MultikeyKeyboardUpperCasePreview() {
-    MultikeyKeyboard(content = KeyboardContent.LETTERS_UPPERCASE, onKeyClick = {}, onBackspace = {})
+    MultikeyKeyboard(content = KeyboardContent.LETTERS_UPPERCASE, onKeyClick = {}, onKeyRepeat = { _, _ -> })
 }
 
 @Preview(showBackground = true, heightDp = 400, widthDp = 500)
 @Composable
 fun MultikeyKeyboardSymbolsPreview() {
-    MultikeyKeyboard(content = KeyboardContent.SYMBOLS, onKeyClick = {}, onBackspace = {})
+    MultikeyKeyboard(content = KeyboardContent.SYMBOLS, onKeyClick = {}, onKeyRepeat = { _, _ -> })
 }
