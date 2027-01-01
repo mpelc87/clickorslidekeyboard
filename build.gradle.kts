@@ -13,6 +13,16 @@ sonar {
         property("sonar.organization", System.getenv("SONAR_ORGANIZATION") ?: "")
         property("sonar.androidLint.reportPaths", "app/build/reports/lint-results-debug.xml")
         property("sonar.junit.reportPaths", "app/build/test-results/testDebugUnitTest")
+        property("sonar.coverage.jacoco.xmlReportPaths", "app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml")
+        // Exclude Android/Compose UI shells covered by instrumented or manual tests rather than JVM unit tests
+        property(
+            "sonar.coverage.exclusions",
+            listOf(
+                "**/KeyboardInputMethodService.kt",
+                "**/MultiKeyComponent.kt",
+                "**/MultiKeyKeyboard.kt"
+            ).joinToString(",")
+        )
         // Only fail on issues introduced in New Code (configured in SonarCloud New Code Definition)
         property("sonar.qualitygate.wait", "true")
         // Exclude retired legacy files scheduled for removal in Milestone 8.2
