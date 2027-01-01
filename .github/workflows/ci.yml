@@ -43,8 +43,8 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
-      - name: Run unit tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+      - name: Run unit tests and coverage
+        run: ./gradlew :app:jacocoTestReport --stacktrace
 
       - name: Run Android Lint
         id: lint

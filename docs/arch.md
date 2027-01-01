@@ -111,6 +111,7 @@ Tests are written incrementally alongside each milestone rather than deferred to
 
 - Workflow: [`.github/workflows/ci.yml`](file:///d:/android/clickorslidekeyboard/.github/workflows/ci.yml)
 - Triggers on `push` to `main`/`master` and on `pull_request`.
-- Runs: `:app:assembleDebug`, `:app:testDebugUnitTest`, `:app:lintDebug`, and `sonar` (SonarCloud analysis via `org.sonarqube` Gradle plugin).
+- Runs: `:app:assembleDebug`, `:app:jacocoTestReport` (which runs `:app:testDebugUnitTest` and generates JaCoCo XML coverage at `app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml`), `:app:lintDebug`, and `sonar` (SonarCloud analysis via `org.sonarqube` Gradle plugin).
+- **Coverage reporting:** `build.gradle.kts` configures `sonar.coverage.jacoco.xmlReportPaths` so SonarCloud receives unit test coverage on New Code. `sonar.coverage.exclusions` excludes thin Android/Compose UI shells (`KeyboardInputMethodService.kt`, `MultiKeyComponent.kt`, `MultiKeyKeyboard.kt`) that are verified via `androidTest` or manual device testing rather than JVM unit tests, keeping coverage enforcement focused on pure Kotlin logic and state models.
 - **New Code only:** Uses `fetch-depth: 0` for accurate Git blame and relies on SonarCloud's **New Code Definition** (e.g., *Previous version* or *Reference branch*) with the default *Sonar way* Quality Gate so existing legacy code does not fail CI — only newly added or modified code is gated.
 - **Legacy exclusions:** `sonar.exclusions` in [`build.gradle.kts`](file:///d:/android/clickorslidekeyboard/build.gradle.kts) excludes retired legacy files scheduled for removal in Milestone 8.2 so they do not clutter SonarCloud's *Overall Code* issues.
