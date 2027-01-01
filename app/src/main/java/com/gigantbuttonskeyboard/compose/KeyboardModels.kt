@@ -53,16 +53,26 @@ object SpecialKeyCodes {
     const val EMOJI = -105
 }
 
-object BackspaceRepeatConfig {
+object KeyRepeatConfig {
     const val INITIAL_DELAY_MS = 400L
     const val REPEAT_INTERVAL_MS = 50L
-    const val FAST_THRESHOLD_MS = 2_000L
+    const val FAST_DELETE_THRESHOLD_MS = 2_000L
+
+    private val REPEATABLE_KEYS: Set<Int> = setOf(
+        SpecialKeyCodes.DELETE,
+        SpecialKeyCodes.SPACE
+    )
+
+    fun isRepeatable(keyCode: Int): Boolean = keyCode in REPEATABLE_KEYS
 
     /**
-     * Calculates how many code points to delete for a backspace repeat tick
+     * Calculates how many times a repeatable key action should fire for a repeat tick
      * given the elapsed time since repeat began.
      */
-    fun deleteCount(repeatElapsedMs: Long): Int =
-        if (repeatElapsedMs < FAST_THRESHOLD_MS) 1
-        else (repeatElapsedMs / 1_000L).toInt()
+    fun repeatCount(keyCode: Int, repeatElapsedMs: Long): Int =
+        if (keyCode == SpecialKeyCodes.DELETE && repeatElapsedMs >= FAST_DELETE_THRESHOLD_MS) {
+            (repeatElapsedMs / 1_000L).toInt()
+        } else {
+            1
+        }
 }

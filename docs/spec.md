@@ -17,6 +17,7 @@
   - **5-Way:** 1 center option (tap) + 4 cardinal swipe directions (Up, Down, Left, Right).
   - **9-Way:** 1 center option (tap) + 4 cardinal swipe directions + 4 diagonal swipe directions (Up-Left, Up-Right, Down-Left, Down-Right).
 - **Decoupled Content and Directions:** The number of swipe directions (5-way vs 9-way) is independent of the character page being shown. In particular, users will be able to configure **Symbols** (as well as letters) to use 9-way Multi-keys.
+- **Origin-Anchored Direction Tracking:** Once a Multi-key is pressed, the chosen character or action is determined solely by the pointer's current direction relative to the initial touch point — whether the finger stays inside the key, moves outside the key, or moves outside the keyboard area (e.g., upward into the host app view). If the user changes drag direction while outside the key, the new direction selects the corresponding character/action for the **originally touched key**. Releasing the finger commits the currently targeted slot.
 
 ### 2.3 Rollout Phasing
 1. **Phase 1 (Current):** US English 5-way keyboard (Lowercase, Uppercase, Symbols, More Symbols).
@@ -41,9 +42,10 @@ The keyboard displays one of the following character/action pages at a time:
 - **Shift / Caps Lock:**
   - Single tap toggles shift for the next letter (or follows automatic cursor capitalization from the target text field).
   - Double-tap within 800 ms toggles **Caps Lock**.
-- **Backspace / Fast Backspace:**
-  - Single tap deletes one character (or shortens the active composing word).
-  - Holding Backspace repeats deletion (400 ms initial delay, 50 ms interval) and accelerates after 2 seconds into **fast backspace** (deleting multiple characters per tick).
+- **Repeatable keys (Backspace, Space, etc.):**
+  - Single tap (or short directional swipe) triggers the action once.
+  - **Center or Directional hold:** Holding a repeatable key — whether it is in the **center** slot (long press) or in a **directional** slot (drag toward it and hold) — repeats the action (400 ms initial delay, 50 ms interval) until released. **Backspace** additionally accelerates after 2 seconds into **fast backspace** (deleting multiple characters per tick).
+  - **Direction changes & out-of-bounds dragging:** Repeat continues as long as the active drag direction still points to that repeatable key — even if the finger moves outside the Multi-key or keyboard bounds. Dragging away to a different direction stops repeat immediately (and starts repeat if the new slot is also repeatable, or commits the new slot on release).
 - **Enter:** Performs the editor action (Search, Send, Go, Next, Done) on single-line fields, or inserts a newline (`\n`) on multi-line fields.
 - **Space & Word Separators:** Commits the currently composed word and inserts the separator.
 - **Mode Switches:**

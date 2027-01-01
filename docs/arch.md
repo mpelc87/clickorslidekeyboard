@@ -18,7 +18,7 @@ flowchart TD
     CV --> MKK
     MKK --> LP
     MKK --> MKC
-    MKC -->|onKeyClick / onBackspace| IMS
+    MKC -->|onKeyClick / onKeyRepeat| IMS
 ```
 
 ---
@@ -67,7 +67,7 @@ flowchart TD
 | `KeyInfo` | Single character/action slot inside a Multi-key | `drawableId: Int`, `keyCode: Int`, `contentDescription: String?` |
 | `MultiKeyInfo` | 3×3 grid of `KeyInfo` representing one Multi-key | `keys: List<List<KeyInfo>>` |
 | `SpecialKeyCodes` | Negative/control key codes dispatched through `onKey` | `SHIFT (-1)`, `SYMBOLS (-2)`, `CANCEL (-3)`, `DELETE (-5)`, `ENTER (10)`, `SPACE (32)`, `MODE_CHANGE_TO_LETTERS (-22)`, `ACCENTS (-101)`, `SETTINGS (-103)`, `EMOJI (-105)` |
-| `BackspaceRepeatConfig` | Repeat timing constants & acceleration curve for Backspace hold | `INITIAL_DELAY_MS (400)`, `REPEAT_INTERVAL_MS (50)`, `FAST_THRESHOLD_MS (2000)`, `deleteCount(repeatElapsedMs)` |
+| `KeyRepeatConfig` | Generic repeat timing constants, repeatable key set (`DELETE`, `SPACE`), and acceleration curve | `INITIAL_DELAY_MS (400)`, `REPEAT_INTERVAL_MS (50)`, `FAST_DELETE_THRESHOLD_MS (2000)`, `isRepeatable(keyCode)`, `repeatCount(keyCode, repeatElapsedMs)` |
 
 ---
 
@@ -86,6 +86,8 @@ flowchart TD
   - Defaults to full width and one-third of the screen height (`LocalConfiguration.current.screenHeightDp / 3f`) so it sizes properly inside `InputMethodService`'s `WRAP_CONTENT` input frame.
 - **[`MultiKeyComponent.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/MultiKeyComponent.kt):**
   - Renders the 3×3 sub-grid of icons for one Multi-key and runs the `pointerInput` tap/drag gesture detector.
+  - Tracks pointer offset relative to the initial `down` position so direction resolution remains anchored to the originally touched key even if the finger moves outside the key or keyboard bounds.
+  - Evaluates the active target slot dynamically via `resolveMultiKeyCode` during press/drag so generic key repeat (`KeyRepeatConfig`, e.g., `DELETE` with fast-delete acceleration and `SPACE`) works for both center and non-center slots, continues while out of bounds if the direction still points to that key, and stops/switches when dragged to a different slot.
 - **[`KeyboardLayoutProvider.kt`](file:///d:/android/clickorslidekeyboard/app/src/main/java/com/gigantbuttonskeyboard/compose/KeyboardLayoutProvider.kt):**
   - Maps `(content: KeyboardContent, directions: MultiKeyDirections)` (and later language/layout variant) to the 2D list of `MultiKeyInfo`.
 

@@ -1,7 +1,7 @@
 package com.gigantbuttonskeyboard.ime
 
 import android.view.inputmethod.EditorInfo
-import com.gigantbuttonskeyboard.compose.BackspaceRepeatConfig
+import com.gigantbuttonskeyboard.compose.KeyRepeatConfig
 import com.gigantbuttonskeyboard.compose.KeyboardContent
 import com.gigantbuttonskeyboard.compose.KeyboardUiState
 import com.gigantbuttonskeyboard.compose.SpecialKeyCodes
@@ -224,11 +224,18 @@ class KeyboardInputControllerTest {
     }
 
     @Test
-    fun backspaceDeleteCount_acceleratesAfterThreshold() {
-        assertEquals(1, BackspaceRepeatConfig.deleteCount(0L))
-        assertEquals(1, BackspaceRepeatConfig.deleteCount(1_999L))
-        assertEquals(2, BackspaceRepeatConfig.deleteCount(2_000L))
-        assertEquals(3, BackspaceRepeatConfig.deleteCount(3_500L))
+    fun keyRepeatConfig_identifiesRepeatableKeysAndDeleteAcceleration() {
+        assertTrue(KeyRepeatConfig.isRepeatable(SpecialKeyCodes.DELETE))
+        assertTrue(KeyRepeatConfig.isRepeatable(SpecialKeyCodes.SPACE))
+        assertFalse(KeyRepeatConfig.isRepeatable('a'.code))
+
+        assertEquals(1, KeyRepeatConfig.repeatCount(SpecialKeyCodes.DELETE, 0L))
+        assertEquals(1, KeyRepeatConfig.repeatCount(SpecialKeyCodes.DELETE, 1_999L))
+        assertEquals(2, KeyRepeatConfig.repeatCount(SpecialKeyCodes.DELETE, 2_000L))
+        assertEquals(3, KeyRepeatConfig.repeatCount(SpecialKeyCodes.DELETE, 3_500L))
+
+        assertEquals(1, KeyRepeatConfig.repeatCount(SpecialKeyCodes.SPACE, 0L))
+        assertEquals(1, KeyRepeatConfig.repeatCount(SpecialKeyCodes.SPACE, 3_500L))
     }
 
     @Test

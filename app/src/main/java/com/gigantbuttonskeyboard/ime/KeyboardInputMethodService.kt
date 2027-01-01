@@ -103,7 +103,7 @@ class KeyboardInputMethodService : InputMethodService(),
                     content = uiState.content,
                     directions = uiState.directions,
                     onKeyClick = ::onKey,
-                    onBackspace = ::onBackspace
+                    onKeyRepeat = ::onKeyRepeat
                 )
             }
         }
@@ -157,7 +157,7 @@ class KeyboardInputMethodService : InputMethodService(),
                     inputType = editorInfo?.inputType ?: 0
                 )
             }
-            SpecialKeyCodes.DELETE -> onBackspace(1)
+            SpecialKeyCodes.DELETE -> uiState = inputController.handleBackspace(uiState, 1)
             SpecialKeyCodes.SHIFT -> {
                 uiState = inputController.handleShift(uiState)
             }
@@ -177,8 +177,11 @@ class KeyboardInputMethodService : InputMethodService(),
         }
     }
 
-    private fun onBackspace(count: Int) {
-        uiState = inputController.handleBackspace(uiState, count)
+    private fun onKeyRepeat(primaryCode: Int, count: Int) {
+        when (primaryCode) {
+            SpecialKeyCodes.DELETE -> uiState = inputController.handleBackspace(uiState, count)
+            else -> repeat(count) { onKey(primaryCode) }
+        }
     }
 
     private fun openSettings() {

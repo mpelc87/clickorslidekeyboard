@@ -75,14 +75,17 @@ Complete all Phase 1 US English pages and tactile visual polish.
 - [ ] **2.3 Sizing, Padding & Gesture Sensitivity**
   - Apply configurable portrait and landscape keyboard height and bottom padding.
   - Make the slide sensitivity threshold in `MultiKeyComponent` configurable.
+  - [x] Align `MultiKeyComponent` gesture handling with origin-anchored multi-key behavior and generic repeatable keys (`spec.md` §2.2, §3.2):
+    - Unified direction resolution via `resolveMultiKeyCode` for both release selection and active repeat tracking (fixing the `touchSlop` vs `threshold` mismatch).
+    - Generic dynamic repeat via `KeyRepeatConfig` (`DELETE`, `SPACE`, and future repeatable keys) for both **center** and **non-center (directional)** slots while the current drag direction still points to that key (including when dragging outside the key/keyboard bounds), stopping/switching repeat immediately when dragged to a different direction/slot.
 - [ ] **2.4 Key Popup Preview**
   - Implement an optional Compose popup/overlay showing the currently targeted character/action while tapping or sliding on a Multi-key.
 - [ ] **2.5 Tap & Slide Visual Feedback**
   - Animate the tapped Multi-key button on press/release (e.g., press highlight/scale feedback).
   - Highlight the corresponding key edge with a color change while sliding in a direction so the active swipe target is clearly indicated.
 - [ ] **2.6 Tests & Verification**
-  - **JVM unit tests (`app/src/test`):** 5-way drag-offset → direction mapping (dead-zone, slide sensitivity threshold, cardinal boundaries) and `KeyboardLayoutProvider` invariants (all Phase 1 pages/variants complete, valid key codes, no missing slots).
-  - **Compose UI tests (`app/src/androidTest`):** `MultiKeyComponent` center tap vs 4-way drag dispatch, key popup preview visibility, and tap/slide visual feedback state.
+  - **JVM unit tests (`app/src/test`):** `MultiKeyDirectionResolverTest` covers 5-way drag-offset → direction mapping (threshold, cardinal boundaries, out-of-bounds origin-anchored offsets); `KeyboardInputControllerTest` covers `KeyRepeatConfig` repeatable keys and delete acceleration. Remaining: `KeyboardLayoutProvider` invariants (all Phase 1 pages/variants complete, valid key codes, no missing slots).
+  - **Compose UI tests (`app/src/androidTest`):** `MultiKeyComponentTest` covers single tap, center Backspace repeat + wobble resilience + fast-delete acceleration, directional Backspace repeat out-of-bounds + stop/commit on direction change, directional `SPACE` repeat with constant count, and gesture cancellation. Remaining: key popup preview visibility and tap/slide visual feedback state.
 
 ### Milestone 3: Word Suggestions & User Dictionary (`arch.md` §7–8)
 Rewrite the suggestion engine cleanly with Kotlin Coroutines and build a Compose suggestion strip.
