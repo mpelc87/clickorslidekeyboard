@@ -13,12 +13,12 @@ sonar {
         property("sonar.organization", System.getenv("SONAR_ORGANIZATION") ?: "")
         property("sonar.androidLint.reportPaths", "app/build/reports/lint-results-debug.xml")
         property("sonar.junit.reportPaths", "app/build/test-results/testDebugUnitTest")
-        property("sonar.coverage.jacoco.xmlReportPaths", "app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml")
         // Exclude Android/Compose UI shells covered by instrumented or manual tests rather than JVM unit tests
         property(
             "sonar.coverage.exclusions",
             listOf(
                 "**/KeyboardInputMethodService.kt",
+                "**/ServiceInputConnectionAdapter.kt",
                 "**/MultiKeyComponent.kt",
                 "**/MultiKeyKeyboard.kt"
             ).joinToString(",")
@@ -50,5 +50,16 @@ sonar {
                 "**/PreferenceDialogWindowActivity.java"
             ).joinToString(",")
         )
+    }
+}
+
+project(":app") {
+    sonar {
+        properties {
+            property(
+                "sonar.coverage.jacoco.xmlReportPaths",
+                "build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml"
+            )
+        }
     }
 }
